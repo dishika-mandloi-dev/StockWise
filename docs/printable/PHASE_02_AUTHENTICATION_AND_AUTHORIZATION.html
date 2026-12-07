@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 02: Authentication and Authorization (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    h3 { color: var(--primary-dark); font-size: 15px; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 02 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Authentication &amp; Authorization</h1>
+        <div class="subtitle">Multi-Tenant Auth, RBAC Guards, CSRF Protection, Sessions &amp; Staff Management</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 02 builds the complete server-side security layer: atomic Organization + Admin registration, unified login with rate limiting, hardened sessions, CSRF tokens, RBAC guards, multi-tenant isolation, Admin-only Staff CRUD, and Profile/Password management.</p>
+
+    <h2>B. Core Security Concepts</h2>
+    <ul>
+      <li><strong><code>password_hash()</code> / <code>password_verify()</code>:</strong> Adaptive salted bcrypt hashing; never reversible plaintext.</li>
+      <li><strong>Session Hardening:</strong> <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>use_strict_mode</code>, 2-hour idle timeout, and <code>session_regenerate_id(true)</code> after login to defeat Session Fixation.</li>
+      <li><strong>CSRF Protection:</strong> Random 256-bit token verified via constant-time <code>hash_equals()</code> on all <code>POST</code> requests and API calls.</li>
+      <li><strong>Server-Side RBAC &amp; Tenant Isolation:</strong> <code>requireAuth()</code> re-checks DB active status on every protected request; <code>requireRole()</code> blocks unauthorized pages/APIs with HTTP <code>403</code>; all SQL queries use <code>$_SESSION['organization_id']</code>.</li>
+    </ul>
+
+    <h2>C. Key Files Created</h2>
+    <table>
+      <thead>
+        <tr><th>Directory / Files</th><th>Responsibility</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>includes/helpers.php</code>, <code>session.php</code>, <code>csrf.php</code>, <code>auth_guard.php</code></td><td>XSS escaping, hardened cookies, CSRF tokens, DB-checked auth &amp; RBAC</td></tr>
+        <tr><td><code>services/AuthService.php</code>, <code>StaffService.php</code>, <code>AuditLogService.php</code></td><td>Atomic registration, rate-limited login, org-isolated staff CRUD, redacted logs</td></tr>
+        <tr><td><code>api/auth.php</code>, <code>api/staff.php</code></td><td>CSRF-protected JSON endpoints for Fetch API</td></tr>
+        <tr><td><code>public/index.php</code>, <code>register.php</code>, <code>login.php</code>, <code>logout.php</code></td><td>Public landing, registration, common login, and POST-only CSRF logout</td></tr>
+        <tr><td><code>admin/dashboard.php</code>, <code>admin/staff.php</code>, <code>staff/dashboard.php</code>, <code>shared/profile.php</code></td><td>Minimal protected dashboards, Admin Staff Directory, Shared Profile &amp; Password</td></tr>
+        <tr><td><code>assets/css/auth.css</code>, <code>assets/js/auth.js</code>, <code>assets/js/staff.js</code></td><td>Clean Teal/Navy auth UI &amp; Vanilla JS Fetch handlers</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Registration &amp; Login Workflow</h2>
+    <ol>
+      <li><strong>Registration:</strong> <code>register.php</code> submits JSON + <code>X-CSRF-Token</code> to <code>api/auth.php</code> -&gt; <code>AuthService::registerBusinessAndAdmin()</code> validates inputs, hashes password, and runs an atomic transaction inserting <code>organizations</code> + <code>organization_settings</code> + <code>users (role='admin')</code> + <code>activity_logs</code>.</li>
+      <li><strong>Login:</strong> <code>login.php</code> submits email/password to <code>api/auth.php</code> -&gt; <code>AuthService::login()</code> checks <code>login_attempts</code> rate limit (max 5 fails in 15 min), verifies hash &amp; active status, regenerates session ID, stores session variables, and redirects <code>admin</code> to <code>admin/dashboard.php</code> and <code>staff</code> to <code>staff/dashboard.php</code>.</li>
+    </ol>
+
+    <h2>E. Key Code Excerpts</h2>
+    <h3>1. Live DB Active-Status Check (<code>includes/auth_guard.php</code>)</h3>
+    <pre>SELECT u.id, u.organization_id, u.role, u.status AS user_status, o.status AS org_status
+FROM users u INNER JOIN organizations o ON o.id = u.organization_id
+WHERE u.id = :uid AND u.organization_id = :org_id LIMIT 1</pre>
+    <h3>2. Cross-Organization Guard (<code>services/StaffService.php</code>)</h3>
+    <pre>UPDATE users SET status = :status
+WHERE id = :id AND organization_id = :org_id AND role = 'staff'</pre>
+
+    <h2>F. Tables Used in Phase 02</h2>
+    <p><code>organizations</code>, <code>organization_settings</code>, <code>users</code>, <code>login_attempts</code>, and <code>activity_logs</code>.</p>
+
+    <h2>G. Request Gate Flow</h2>
+    <pre>Request -&gt; startSecureSession() -&gt; requireAuth() [DB active check]
+  -&gt; requireRole(['admin']) [403 if Staff]
+  -&gt; verifyCsrfToken() [403 if bad token]
+  -&gt; Service binds $_SESSION['organization_id']</pre>
+
+    <h2>H. Practical Example</h2>
+    <div class="callout">
+      If Admin A deactivates Staff A while Staff A is logged in, Staff A's very next page navigation triggers <code>requireAuth()</code>, sees <code>user_status = 'inactive'</code> in MySQL, destroys the session immediately, and redirects to <code>login.php</code> with a clear deactivation notice.
+    </div>
+
+    <h2>I. Test Status &amp; Manual Verification Steps</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase 02 File &amp; Guard Audit</td><td>All 25 PHP/JS/CSS files created; all endpoints/pages guarded</td><td class="badge-pass">PASS</td></tr>
+        <tr><td>PHP 8.x CLI / Local Server</td><td>PHP not yet installed on this Windows machine</td><td class="badge-warn">USER INSTALL NEEDED</td></tr>
+        <tr><td><code>tests/phase02_auth_test.php</code></td><td>Ready to run once PHP 8.x + <code>.env</code> + <code>schema.sql</code> are active</td><td class="badge-warn">PENDING RUNTIME</td></tr>
+      </tbody>
+    </table>
+    <pre>Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+php tests\phase02_auth_test.php
+php -S localhost:8000</pre>
+
+    <h2>J. Security Summary</h2>
+    <p>Prepared statements stop SQLi; <code>e()</code> stops XSS; <code>hash_equals()</code> CSRF checks stop forged actions; <code>session_regenerate_id(true)</code> stops fixation; <code>AuditLogService</code> redacts passwords; and server-side <code>$_SESSION['organization_id']</code> prevents IDOR.</p>
+
+    <h2>K. Viva Preparation (Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. Why <code>session_regenerate_id(true)</code> at login?</div><div>Prevents Session Fixation by replacing any pre-login session ID with a fresh ID.</div></div>
+    <div class="viva-item"><div class="viva-q">2. Why must logout be a POST request with CSRF?</div><div>Prevents Logout CSRF attacks triggered via external links or <code>&lt;img&gt;</code> tags.</div></div>
+    <div class="viva-item"><div class="viva-q">3. How are deactivated users blocked if they already hold a session cookie?</div><div><code>requireAuth()</code> re-verifies <code>users.status</code> and <code>organizations.status</code> against MySQL on every protected request.</div></div>
+    <div class="viva-item"><div class="viva-q">4. How does <code>StaffService</code> prevent Org B from modifying Org A's staff?</div><div>It ignores client org IDs and filters every query by <code>organization_id = $_SESSION['organization_id']</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">5. Why use <code>beginTransaction()</code> for registration?</div><div>Ensures <code>organizations</code>, <code>organization_settings</code>, and the initial Admin <code>users</code> row succeed atomically or roll back together.</div></div>
+
+    <h2>L. Student Checklist</h2>
+    <ul>
+      <li>[ ] Install PHP 8.x and verify <code>pdo_mysql</code>, <code>mbstring</code>, and <code>openssl</code>.</li>
+      <li>[ ] Create <code>.env</code>, import <code>database/schema.sql</code>, and run <code>php tests/phase02_auth_test.php</code>.</li>
+      <li>[ ] Test register, login, 403 unauthorized URLs, deactivation, and logout in the browser.</li>
+    </ul>
+
+    <h2>M. Limitations &amp; Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Note:</strong> Dashboard pages are minimal placeholders in Phase 02. Runtime execution awaits PHP 8.x + local <code>.env</code> setup.<br>
+      <strong>Next Phase (Phase 03 — Professional UI and Role-Based Dashboards):</strong> Build the full SaaS CSS design system (Light/Dark), shared sidebar/topbar layout, Vanilla JS Canvas/SVG charts, and live DB-driven Admin &amp; Staff Dashboards.
+    </div>
+  </div>
+</body>
+</html>

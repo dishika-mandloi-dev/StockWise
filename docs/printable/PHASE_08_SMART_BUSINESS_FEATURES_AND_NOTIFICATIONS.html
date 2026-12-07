@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 08: Smart Business Features &amp; Notifications (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 26px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 13px; border-radius: 6px; overflow-x: auto; line-height: 1.45; page-break-inside: avoid; }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise DBMS Documentation &bull; Phase 08</div>
+        <h1>Smart Business Features and Notifications</h1>
+        <div class="subtitle">Academic Topic No. 44 &bull; Pure Deterministic SQL + PHP Rules (No AI/ML) &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout-warn">
+      <strong>No AI/ML &amp; Evaluation Timing:</strong> StockWise uses transparent mathematical rules and SQL aggregations—not AI/ML. Alert conditions are evaluated synchronously on demand and on page loads (<code>DashboardService</code>, topbar bell sync, and <em>Scan Alerts Now</em>). Continuous background scheduling is <strong>not</strong> active unless you configure an external OS scheduler.
+    </div>
+
+    <h2>1. Implemented Files &amp; Architecture</h2>
+    <table>
+      <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>database/migrations/002_phase08_alert_thresholds.sql</code></td><td>Adds <code>warranty_alert_days</code>, <code>maintenance_alert_days</code>, and <code>restock_lookback_days</code> to <code>organization_settings</code>.</td></tr>
+        <tr><td><code>services/AlertService.php</code></td><td>Rule-based alert engine (8 rules), threshold validation, <code>alert_key</code> deduplication, and read/unread notifications.</td></tr>
+        <tr><td><code>api/alerts.php</code></td><td>CSRF-protected JSON API enforcing Admin vs Staff confidentiality.</td></tr>
+        <tr><td><code>shared/alerts_view.php</code>, <code>admin/alerts.php</code>, <code>staff/alerts.php</code></td><td>Centralized Notification Center, smart alert tabs, and Admin threshold form.</td></tr>
+        <tr><td><code>assets/js/alerts.js</code>, <code>assets/js/ui.js</code>, <code>includes/layout_header.php</code></td><td>Alert Center UI controller + global topbar bell dropdown syncing across all pages.</td></tr>
+        <tr><td><code>tests/phase08_alerts_test.php</code></td><td>CLI verification of boundaries, expiry, dead stock, zero-sales fallback, deduplication, and RBAC.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Mathematical Formulas &amp; Numerical Examples</h2>
+    <table>
+      <thead><tr><th>Rule</th><th>Formula &amp; Condition</th><th>Numerical Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Out of Stock</strong></td><td><code>current_stock = 0</code> (Critical)</td><td>Stock = <code>0</code>, Min = <code>10</code> &rarr; Out of Stock</td></tr>
+        <tr><td><strong>Low Stock</strong></td><td><code>0 &lt; current_stock &lt;= min_stock_threshold</code></td><td>Stock = <code>10</code>, Min = <code>10</code> &rarr; Low Stock</td></tr>
+        <tr><td><strong>Batch Expiry</strong></td><td><code>DATEDIFF(expiry_date, CURDATE())</code> &lt; 0 (Expired) or &le; <code>expiry_alert_days</code></td><td>Window <code>30d</code>: <code>-2d</code> Expired, <code>+10d</code> Expiring, <code>+90d</code> OK</td></tr>
+        <tr><td><strong>Dead Stock</strong></td><td><code>stock &gt; 0</code> &amp; <code>DATEDIFF(CURDATE(), COALESCE(last_sale, created_at)) &gt;= dead_stock_days</code></td><td>70 days old, 0 sales, window <code>60d</code> &rarr; Flagged (Capital = <code>41 &times; ₹100 = ₹4,100</code>)</td></tr>
+        <tr><td><strong>Overstock</strong></td><td><code>min &gt; 0</code> &amp; <code>current_stock &gt; min * overstock_multiplier</code></td><td>Min = <code>10</code>, Mult = <code>4.0</code> &rarr; Limit = <code>40</code>; <code>41</code> gives <code>1</code> excess unit</td></tr>
+        <tr><td><strong>Restock Velocity</strong></td><td><code>ADS = Sold / Lookback</code>; <code>Req = (ADS &times; Lead) + Safety</code>; <code>Buy = max(0, Req - (Stock + Pending))</code></td><td>30 sold/30d (<code>ADS=1</code>), Lead <code>7d</code>, Safety <code>5</code>, Stock <code>4</code> &rarr; <code>(7+5)-4 = 8</code> units</td></tr>
+        <tr><td><strong>Zero-Sales Fallback</strong></td><td>When <code>Sold = 0</code> and <code>Stock &le; Min</code>: <code>Buy = max(0, (Min + Safety) - Available)</code></td><td>0 sold, Min <code>10</code>, Safety <code>5</code>, Stock <code>0</code> &rarr; <code>15</code> units (<em>insufficient_history</em>)</td></tr>
+        <tr><td><strong>Warranty / Maint.</strong></td><td><code>DATEDIFF(expiry_or_due, CURDATE()) &lt; 0</code> (Expired/Overdue) or &le; window</td><td>Warranty <code>+12d</code> (&le; <code>30d</code>), Maintenance <code>-2d</code> Overdue</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Restock Unreliability &amp; Deduplication Design</h2>
+    <ul>
+      <li><strong>When Restock Recommendations May Be Unreliable:</strong> New items (&lt; 14 days old), seasonal spikes, one-off bulk sales skewing 30-day <code>ADS</code>, or supplier delivery delays longer than configured <code>lead_time_days</code>.</li>
+      <li><strong>Preventing Refresh Duplicates:</strong> Each condition generates a canonical <code>alert_key</code> (e.g. <code>low_stock:product:14</code>). Before inserting, <code>syncNotifications()</code> checks if an <code>is_read = 0</code> or same-day row exists for `(organization_id, alert_key)` and skips inserting duplicates across page refreshes.</li>
+    </ul>
+
+    <h2>4. Top Viva Questions</h2>
+    <div class="viva-item"><div class="viva-q">Q1. Why is StockWise's restock recommendation NOT Machine Learning?</div><div>It computes a transparent deterministic moving average (<code>Units Sold / Lookback Days</code>) multiplied by lead time plus safety stock—no black-box training or weights.</div></div>
+    <div class="viva-item"><div class="viva-q">Q2. Why include <code>created_at</code> in Dead Stock detection?</div><div>Without <code>COALESCE(last_sale_date, DATE(p.created_at))</code>, a brand-new product added today with 0 sales would immediately be misclassified as dead stock.</div></div>
+    <div class="viva-item"><div class="viva-q">Q3. How are duplicate alerts avoided on every dashboard refresh?</div><div>By keying each rule condition with a deterministic <code>alert_key</code> and skipping insertion whenever an unread or same-day notification with that key already exists.</div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Environment & secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+.env.txt
+*.env
+*secret*
+*credentials*
+*.key
+*.pem
+
+# PHP session files, logs & temporary artifacts
+sess_*
+*.sess
+*.log
+*.tmp
+*.temp
+/logs/
+/storage/
+/tmp/
+/temp/
+
+# Database backups & sensitive dumps (keep schema.sql, seed_demo.sql & migrations)
+*.bak
+*.sql.bak
+*.dump
+*backup*.sql
+stockwise_*_backup*.sql
+/database/backups/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

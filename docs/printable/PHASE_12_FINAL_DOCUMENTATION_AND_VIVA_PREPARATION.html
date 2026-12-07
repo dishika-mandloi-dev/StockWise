@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Final Project Handbook, Demo Script &amp; Viva Reference (Printable)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 26px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise DBMS Final Handbook &bull; Phase 12</div>
+        <h1>StockWise — Final Documentation &amp; Viva Handbook</h1>
+        <div class="subtitle">Topic No. 44 &bull; HTML5, CSS3, Vanilla JS, PHP 8.x PDO, MySQL 8.0 InnoDB &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Complete Document Suite:</strong> Full academic report in <code>docs/FINAL_ACADEMIC_PROJECT_REPORT.md</code>, self-study code guide in <code>docs/MASTER_PROJECT_EXPLANATION.md</code>, and 80 Viva Q&amp;A in <code>docs/VIVA_PREPARATION_AND_DEMO_SCRIPT.md</code>. Use your browser's <strong>Print &rarr; Save as PDF</strong> to export this handbook cleanly.
+    </div>
+
+    <div class="callout-warn">
+      <strong>Verification &amp; Screenshot Note:</strong> Static audits passed and MySQL <code>8.0.46</code> is verified installed. Because XAMPP PHP and <code>.env</code> are absent in this environment, execute <code>tests\run_all_tests.ps1</code> locally in XAMPP and capture live UI screenshots manually before submission.
+    </div>
+
+    <h2>1. Project Architecture Summary</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Inventory &amp; Key Files</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Database (MySQL 8.0 InnoDB)</strong></td><td>24 tables (<code>schema.sql</code>), 8 read-only views (<code>schema.sql</code> + <code>003</code>), 1 SP (<code>sp_get_restock_recommendations</code>), 2 immutability triggers, 4 migrations.</td></tr>
+        <tr><td><strong>Backend Services &amp; APIs</strong></td><td>12 PHP services (<code>services/*.php</code>), 14 CSRF/RBAC JSON &amp; CSV endpoints (<code>api/*.php</code>), hardened <code>config/</code> &amp; <code>includes/</code>, root <code>.htaccess</code>.</td></tr>
+        <tr><td><strong>Frontend &amp; Views</strong></td><td>13 Admin pages, 6 Staff pages, 6 Shared templates, 4 Public pages, 6 CSS stylesheets, 12 Vanilla JS modules (HTML5 Canvas &amp; SVG charts).</td></tr>
+        <tr><td><strong>Automated Test Suites</strong></td><td>11 phase test files (<code>tests/phase01_db_test.sql</code> through <code>phase11_security_and_regression_test.php</code>) + <code>tests/run_all_tests.ps1</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 5-Minute Live Presentation Demo Script</h2>
+    <ol>
+      <li><strong>Landing &amp; Registration (0:45):</strong> Open <code>public/index.php</code> &rarr; register business on <code>public/register.php</code> &rarr; highlight atomic org + settings + admin creation.</li>
+      <li><strong>Purchase &amp; WAC (0:45):</strong> Confirm supplier purchase in <code>admin/purchases.php</code> &rarr; verify stock &amp; Weighted Average Cost update in <code>admin/products.php</code> and <code>admin/inventory.php</code>.</li>
+      <li><strong>Staff POS &amp; Profit Isolation (0:45):</strong> Record walk-in sale in <code>staff/pos_sales.php</code> &rarr; print bill (<code>shared/invoice_print.php</code>) &rarr; show Staff cannot see purchase costs, while Admin sees Gross Profit via <code>unit_cost_snapshot</code> in <code>admin/sales.php</code>.</li>
+      <li><strong>Asset Lifecycle &amp; Maintenance (0:45):</strong> Assign laptop in <code>admin/assets.php</code> &rarr; Staff reports issue in <code>staff/my_assets.php</code> &rarr; Admin repairs in <code>admin/maintenance.php</code> &rarr; restored to <code>available</code>.</li>
+      <li><strong>Smart Alerts, Analytics &amp; Audit Logs (1:15):</strong> Explain rule-based restock formula (no AI/ML) &amp; <code>alert_key</code> deduplication in <code>admin/alerts.php</code>; hover over Canvas/SVG charts and export formula-safe CSV in <code>admin/reports.php</code>; inspect redacted JSON in <code>admin/logs.php</code>; toggle Dark Mode.</li>
+      <li><strong>Wrap-Up (0:45):</strong> State honest limitations (on-demand evaluation, single warehouse) and invite viva questions.</li>
+    </ol>
+
+    <h2>3. Manual Screenshot Capture Checklist (In XAMPP)</h2>
+    <ul>
+      <li>Public Landing, Login, and Registration screens</li>
+      <li>Admin Dashboard (Light &amp; Dark theme) and Staff Dashboard</li>
+      <li>Products, Batches &amp; Stock Ledger; Confirmed Purchase &amp; Supplier Dues</li>
+      <li>Staff POS Checkout &amp; Printable HTML/CSS Invoice (<code>Ctrl+P</code>)</li>
+      <li>Admin Asset Lifecycle History &amp; Staff My Assets</li>
+      <li>Smart Alerts Notification Center, Restock Recommendations &amp; Analytics Canvas/SVG Charts</li>
+    </ul>
+
+    <h2>4. High-Frequency Viva Defense Highlights</h2>
+    <ul>
+      <li><strong>Why <code>unit_cost_snapshot</code>?</strong> Freezes COGS at sale time so future purchase price changes never alter historical gross profit.</li>
+      <li><strong>How is negative stock prevented?</strong> <code>SELECT ... FOR UPDATE</code> row locking inside PDO transactions + MySQL <code>CHECK (current_stock &gt;= 0)</code>.</li>
+      <li><strong>How are double assignments blocked?</strong> <code>active_asset_guard = IF(returned_at IS NULL, asset_id, NULL)</code> with a <code>UNIQUE</code> index.</li>
+      <li><strong>How is CSV injection stopped?</strong> Leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code> cells are prefixed with <code>'</code> before streaming.</li>
+    </ul>
+  </div>
+</body>
+</html>

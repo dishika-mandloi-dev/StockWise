@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 04: Inventory Management (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    h3 { color: var(--primary-dark); font-size: 15px; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 04 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Inventory Management</h1>
+        <div class="subtitle">Categories, Products, Org-Unique SKUs, Batches, Atomic Stock Engine &amp; Ledger</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 04 implements complete inventory management with one single, transactional stock mutation engine (<code>InventoryService::applyStockMovement</code>), preventing negative stock, race conditions, and duplicate updates while maintaining strict Admin vs Staff confidentiality.</p>
+
+    <h2>B. Core DBMS &amp; Concurrency Concepts</h2>
+    <ul>
+      <li><strong>ACID &amp; Row Locking:</strong> <code>PDO::beginTransaction()</code> + <code>SELECT ... FOR UPDATE</code> locks the product row in InnoDB until commit, stopping concurrent overselling.</li>
+      <li><strong>Single Stock Writer:</strong> Opening stock, Stock-In, Stock-Out, Damaged, Lost, and Adjustments all run through <code>applyStockMovement()</code> with zero duplicate DB triggers.</li>
+      <li><strong>Soft Deactivation:</strong> Products use <code>status = 'inactive'</code> instead of hard <code>DELETE</code> to preserve audit and financial history.</li>
+      <li><strong>SQL Identifier Allowlist:</strong> Dynamic <code>ORDER BY</code> maps sort keys through an allowlist array so SQL injection is impossible.</li>
+    </ul>
+
+    <h2>C. Files Created or Modified</h2>
+    <table>
+      <thead>
+        <tr><th>File Path</th><th>Responsibility</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>services/InventoryService.php</code></td><td>Category &amp; Product CRUD, SKU generator, search/filter/sort/pagination, Batches, atomic stock engine &amp; ledger</td></tr>
+        <tr><td><code>api/products.php</code> &amp; <code>api/inventory.php</code></td><td>CSRF &amp; RBAC-enforced JSON endpoints (Staff blocked from product writes, cost columns &amp; adjustments)</td></tr>
+        <tr><td><code>shared/inventory_view.php</code>, <code>admin/products.php</code>, <code>admin/inventory.php</code>, <code>staff/inventory.php</code></td><td>Shared reusable Inventory UI with role-aware tabs, summary cards &amp; action buttons</td></tr>
+        <tr><td><code>assets/js/inventory.js</code> &amp; <code>assets/css/components.css</code></td><td>Debounced search, pagination, product/category/movement modals &amp; batch expiry indicators</td></tr>
+        <tr><td><code>includes/layout_sidebar.php</code>, <code>admin/dashboard.php</code>, <code>staff/dashboard.php</code></td><td>Activated Inventory navigation links and quick actions</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Atomic Stock Flow &amp; Code Highlights</h2>
+    <pre>POST /api/inventory.php -&gt; verifyCsrfToken() -&gt; recordManualMovement()
+  -&gt; Check role permissions (Staff blocked from adjustment_in/out)
+  -&gt; Check mandatory reason (damaged, lost, adjustment_*)
+  -&gt; applyStockMovement() [beginTransaction + SELECT ... FOR UPDATE]
+  -&gt; Validate after &gt;= 0 -&gt; Update product &amp; batch ONCE
+  -&gt; Insert stock_transactions + activity_logs -&gt; commit()</pre>
+
+    <h2>E. Practical Example</h2>
+    <div class="callout">
+      Product <strong>MED-AMOX-500</strong> starts with opening stock <code>20</code>. Staff logs <code>stock_in (+5)</code> &rarr; <code>25</code>, then logs <code>damaged (-3)</code> with reason <code>"Water damaged strip"</code> &rarr; <code>22</code>. Attempting <code>stock_out (-999)</code> rolls back cleanly with HTTP <code>400 Insufficient stock</code>, keeping balance at <code>22</code>.
+    </div>
+
+    <h2>F. Verification &amp; XAMPP Testing Steps</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase 04 File &amp; Guard Audit</td><td>All 9 new files verified; RBAC &amp; CSRF guards confirmed on every page/API</td><td class="badge-pass">PASS</td></tr>
+        <tr><td>XAMPP PHP / <code>.env</code> Runtime</td><td><code>php</code> &amp; <code>.env</code> not configured in workspace environment</td><td class="badge-warn">RUN IN LOCAL XAMPP</td></tr>
+      </tbody>
+    </table>
+    <pre>Get-ChildItem -Recurse -Filter *.php | ForEach-Object { C:\xampp\php\php.exe -l $_.FullName }
+C:\xampp\php\php.exe tests\phase04_inventory_test.php</pre>
+
+    <h2>G. Viva Preparation (Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. How does <code>SELECT ... FOR UPDATE</code> prevent negative stock?</div><div>It places an exclusive row lock on the product until commit, so simultaneous deductions execute sequentially against the updated balance.</div></div>
+    <div class="viva-item"><div class="viva-q">2. Why does <code>applyStockMovement()</code> accept <code>?PDO $externalPdo</code>?</div><div>So Phase 05 Purchases and Phase 06 Sales can wrap multiple line items and stock updates inside one atomic transaction.</div></div>
+    <div class="viva-item"><div class="viva-q">3. How are purchase prices hidden from Staff?</div><div>Both SQL <code>SELECT</code> lists in <code>InventoryService</code> and UI rendering omit cost columns when <code>role !== 'admin'</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">4. Why soft-deactivate products instead of deleting them?</div><div><code>ON DELETE RESTRICT</code> and soft deactivation preserve historical stock ledgers and financial accuracy.</div></div>
+    <div class="viva-item"><div class="viva-q">5. Why map <code>ORDER BY</code> columns through a PHP allowlist?</div><div>Prepared statements bind values, not identifiers; allowlisting prevents SQL injection in dynamic sorting.</div></div>
+
+    <h2>H. Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Next Phase (Phase 05 — Supplier and Purchase Management):</strong> Suppliers CRUD, multi-item Purchase Orders, supplier payment status tracking, and automatic stock + batch + Weighted Average Cost (WAC) updates on confirmation.
+    </div>
+  </div>
+</body>
+</html>

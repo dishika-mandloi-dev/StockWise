@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 07: Asset Management, Maintenance, and Warranty (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise DBMS Documentation &bull; Phase 07</div>
+        <h1>Asset Management, Maintenance, and Warranty</h1>
+        <div class="subtitle">Academic Topic No. 44 &bull; Stack: PHP 8.x (PDO) + MySQL 8.0 + Vanilla JS &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Simple Hinglish Concept:</strong> Inventory (<code>products</code>) wo stock hai jo bikta hai (e.g. 50 keyboards). Lekin <strong>Assets</strong> (<code>assets</code>) company ki apni physical cheezein hain — jaise laptops, printers, routers — jinki unique ID (<code>asset_code</code>), serial number, warranty expiry, assignment history, aur repair record alag se track hoti hai!
+    </div>
+
+    <h2>1. Implemented Files &amp; Modules</h2>
+    <table>
+      <thead><tr><th>File</th><th>Role &amp; Key Responsibilities</th></tr></thead>
+      <tbody>
+        <tr><td><code>services/AssetService.php</code></td><td>Asset categories, unique <code>asset_code</code> generation, warranty filters, transactional <code>assignAsset()</code>, <code>transferAsset()</code>, <code>returnAsset()</code>, <code>retireAsset()</code>, and Staff <code>listMyAssignedAssets()</code>.</td></tr>
+        <tr><td><code>services/MaintenanceService.php</code></td><td>Maintenance/repair schedules, expenses (<code>DECIMAL(12,2)</code>), <code>next_service_date</code>, auto <code>under_maintenance</code>/<code>available</code> sync, Staff issue reporting, and Admin resolution.</td></tr>
+        <tr><td><code>api/assets.php</code> &amp; <code>api/maintenance.php</code></td><td>CSRF-protected JSON endpoints with strict Admin vs Staff server-side RBAC.</td></tr>
+        <tr><td><code>admin/assets.php</code> &amp; <code>admin/maintenance.php</code></td><td>Admin Asset Registry, Assign/Transfer/Return/Retire modals, Maintenance Log, and Reported Issues queue.</td></tr>
+        <tr><td><code>staff/my_assets.php</code> &amp; <code>assets/js/assets.js</code></td><td>Staff Assigned Assets view, Report Issue modal, and shared ES6+ Vanilla JS controller.</td></tr>
+        <tr><td><code>tests/phase07_asset_test.php</code></td><td>Automated CLI suite verifying assignment locks, transfer chains, Staff RBAC, maintenance sync, retirement preservation, and cross-org isolation.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Entity Relationships &amp; 1:N Cardinality</h2>
+    <pre>organizations (1) ──────&lt; (N) asset_categories (1) ──────&lt; (N) assets
+assets (1) ─────────────&lt; (N) asset_assignments &gt;────── (1) users (assigned_to_user_id)
+assets (1) ─────────────&lt; (N) maintenance_records
+assets (1) ─────────────&lt; (N) asset_issues &gt;─────────── (1) users (reported_by_user_id)</pre>
+    <ul>
+      <li><strong>Single Active Assignment Guard:</strong> <code>asset_assignments</code> uses a MySQL stored generated column <code>active_asset_guard = IF(returned_at IS NULL, asset_id, NULL)</code> with <code>UNIQUE (active_asset_guard)</code> plus PHP <code>SELECT ... FOR UPDATE</code> row locking. One asset can have unlimited past rows (<code>NULL</code>) and at most one active custodian.</li>
+      <li><strong>Historical Preservation:</strong> Retiring an asset sets <code>status = 'retired'</code>, <code>retired_at</code>, and <code>disposal_notes</code> — never <code>DELETE</code> — keeping full assignment, repair cost, and issue history intact.</li>
+    </ul>
+
+    <h2>3. Lifecycle State Transitions</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Allowed Transitions</th><th>Blocked Actions</th></tr></thead>
+      <tbody>
+        <tr><td><code>available</code></td><td>Assign (<code>assigned</code>), Maintenance (<code>under_maintenance</code>), <code>damaged</code>, <code>lost</code>, <code>retired</code></td><td>Return, Transfer</td></tr>
+        <tr><td><code>assigned</code></td><td>Transfer to new user, Return (<code>available</code>/<code>damaged</code>/<code>under_maintenance</code>), <code>under_maintenance</code>, <code>lost</code></td><td>Fresh Assign (409), Retire while assigned (400)</td></tr>
+        <tr><td><code>under_maintenance</code></td><td>Restored to <code>available</code> automatically when maintenance completes; or <code>damaged</code>/<code>retired</code></td><td>Assign until repaired/available</td></tr>
+        <tr><td><code>retired</code></td><td><em>Terminal State</em> (read-only audit view)</td><td>Assign, Transfer, Return, Maintenance, Status change (400)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Practical Walkthrough: Laptop Assign &rarr; Damage Report &rarr; Repair &rarr; Return</h2>
+    <ol>
+      <li><strong>Register Asset:</strong> Admin registers <em>Dell Latitude 5440</em> (<code>AST-LTP-5440</code>, warranty <code>+18 months</code>, value <code>78,000.00</code>) in <code>available</code> state.</li>
+      <li><strong>Assign &amp; Transfer:</strong> Admin assigns to Rohan (<code>active_asset_guard = asset_id</code>). A second assign attempt returns <code>409 Conflict</code>. Later, Admin transfers to Priya inside one transaction: Rohan's row gets <code>returned_at = NOW()</code> first, then Priya's row inserts with <code>transfer_from_assignment_id</code>.</li>
+      <li><strong>Report Damage:</strong> Priya opens <code>/staff/my_assets.php</code> and reports <em>"Screen flicker &amp; cracked hinge"</em>. (Rohan is blocked with <code>403 Forbidden</code> because he no longer holds it.)</li>
+      <li><strong>Return Damaged Asset:</strong> Admin processes Return with <code>return_condition = 'damaged'</code> and <code>next_status = 'damaged'</code>. Priya's assignment closes cleanly.</li>
+      <li><strong>Repair &amp; Restore:</strong> Admin logs a <code>repair</code> record (<code>cost = 4,500.00</code>, <code>status = 'in_progress'</code>) &rarr; asset moves to <code>under_maintenance</code>. When marked <code>completed</code>, asset automatically returns to <code>available</code> and the issue is marked <code>resolved</code>.</li>
+    </ol>
+
+    <h2>5. Audit &amp; Verification Status</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Scope / Command</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Phase 07 File Inventory</td><td>Services, APIs, Admin/Staff pages, JS controller, CLI test</td><td class="badge-pass">PASS</td></tr>
+        <tr><td>RBAC &amp; CSRF Audit</td><td><code>requireRole(['admin'])</code>, <code>requireRole(['staff'])</code>, <code>verifyCsrfToken()</code></td><td class="badge-pass">PASS</td></tr>
+        <tr><td>Runtime PHP &amp; MySQL Suite</td><td><code>C:\xampp\php\php.exe tests\phase07_asset_test.php</code></td><td class="badge-warn">Pending XAMPP PHP + .env</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Key Viva Questions</h2>
+    <div class="viva-item"><div class="viva-q">Q1. Why separate <code>assets</code> from <code>products</code>?</div><div>Products track bulk salable quantity (SKU stock), while assets track unique serialized physical equipment, custodians, warranties, and repair costs.</div></div>
+    <div class="viva-item"><div class="viva-q">Q2. How does MySQL enforce one active custodian per asset?</div><div>Via <code>UNIQUE (active_asset_guard)</code> where <code>active_asset_guard = IF(returned_at IS NULL, asset_id, NULL)</code>, paired with <code>SELECT ... FOR UPDATE</code> in PHP.</div></div>
+    <div class="viva-item"><div class="viva-q">Q3. Why does <code>transferAsset()</code> update the old row before inserting the new row?</div><div>Setting <code>returned_at = NOW()</code> clears <code>active_asset_guard</code> to <code>NULL</code> inside the transaction so the new active assignment does not hit a duplicate key error.</div></div>
+    <div class="viva-item"><div class="viva-q">Q4. Why never delete retired assets?</div><div>Deleting would cascade or break historical assignments, maintenance expenses, and reported issue logs needed for accounting and audits.</div></div>
+  </div>
+</body>
+</html>

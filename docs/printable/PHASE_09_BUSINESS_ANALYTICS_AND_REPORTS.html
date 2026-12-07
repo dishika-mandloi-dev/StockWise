@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 09: Business Analytics and Reports (Printable Guide)</title>
+  <style>
+    :root { --primary: #0d9488; --primary-dark: #0f766e; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 26px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 13px; border-radius: 6px; overflow-x: auto; line-height: 1.45; page-break-inside: avoid; }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise DBMS Documentation &bull; Phase 09</div>
+        <h1>Business Analytics and Reports</h1>
+        <div class="subtitle">Academic Topic No. 44 &bull; MySQL Aggregations + PHP + Vanilla HTML5 Canvas &amp; SVG (Zero Chart.js) &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Data Pipeline:</strong> MySQL Views &amp; <code>GROUP BY</code> Aggregations &rarr; PHP <code>AnalyticsService</code> (Date Validation, Div-by-Zero Guards, CSV Sanitization) &rarr; Vanilla JS HTML5 <code>&lt;canvas&gt;</code> &amp; <code>&lt;svg&gt;</code> Interactive Charts (HiDPI + Hover Tooltips). Strictly <strong>Admin-only</strong>.
+    </div>
+
+    <h2>1. Implemented Files &amp; SQL Views</h2>
+    <table>
+      <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>database/migrations/003_phase09_analytics_views.sql</code></td><td>Adds <code>vw_daily_sales_summary</code>, <code>vw_category_inventory_valuation</code>, <code>vw_supplier_purchase_summary</code>, and <code>vw_asset_status_distribution</code>.</td></tr>
+        <tr><td><code>services/AnalyticsService.php</code></td><td>Date-range/granularity validation, revenue/profit/valuation/utilization queries, div-by-zero protection, and <code>sanitizeCsvCell()</code>.</td></tr>
+        <tr><td><code>api/analytics.php</code></td><td>Admin-only JSON analytics &amp; RFC-4180 CSV streaming endpoint.</td></tr>
+        <tr><td><code>admin/reports.php</code> &amp; <code>assets/js/analytics.js</code></td><td>Filters, 6 financial KPIs, 4 Vanilla Canvas/SVG charts, tabbed tables, and 9 CSV exports.</td></tr>
+        <tr><td><code>tests/phase09_analytics_test.php</code></td><td>Automated verification of empty datasets, invalid dates, known ground-truth math, CSV formula defense, and multi-tenant isolation.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Financial Separation &amp; Formulas</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Formula / Source</th><th>Sample Ground Truth</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sales Revenue</strong></td><td><code>SUM(sales.total_amount)</code> (excl. returned)</td><td>4 units &times; ₹180 = <strong>₹720.00</strong></td></tr>
+        <tr><td><strong>Gross Profit &amp; Margin</strong></td><td><code>Revenue - SUM(unit_cost_snapshot &times; qty)</code>; <code>(Profit / Revenue) &times; 100</code></td><td>₹720 &minus; ₹400 = <strong>₹320.00 (44.44%)</strong></td></tr>
+        <tr><td><strong>Inventory Cost Value</strong></td><td><code>SUM(current_stock &times; weighted_avg_cost)</code></td><td>6 remaining &times; ₹100 = <strong>₹600.00</strong> (Retail ₹1,080)</td></tr>
+        <tr><td><strong>Purchase Spend</strong></td><td><code>SUM(purchases.total_amount)</code> (non-cancelled)</td><td>10 &times; ₹100 = <strong>₹1,000.00</strong> (Dues ₹600)</td></tr>
+        <tr><td><strong>Asset Utilization</strong></td><td><code>(Assigned Assets / Active Non-Retired Assets) &times; 100</code></td><td>1 / 2 = <strong>50.0%</strong></td></tr>
+        <tr><td><strong>Maintenance Expense</strong></td><td><code>SUM(maintenance_records.cost)</code> (separate from COGS)</td><td><strong>₹2,500.00</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Vanilla Charts &amp; Spreadsheet Formula Injection Defense</h2>
+    <ul>
+      <li><strong>HiDPI Canvas &amp; SVG:</strong> <code>setupCanvas()</code> scales by <code>devicePixelRatio</code>, tracks bar rectangles in <code>_hitRegions</code> for interactive hover tooltips, draws clean centered messages on empty datasets, and pairs with an inline <code>&lt;svg&gt;</code> donut using <code>stroke-dasharray</code>.</li>
+      <li><strong>CSV Injection Defense:</strong> <code>AnalyticsService::sanitizeCsvCell()</code> checks <code>preg_match('/^[\t ]*[=+\-@]/', $str)</code> and prepends <code>'</code> so strings like <code>=SUM(1+1)</code> export safely as literal text (<code>'=SUM(1+1)</code>).</li>
+    </ul>
+
+    <h2>4. Key Viva Questions</h2>
+    <div class="viva-item"><div class="viva-q">Q1. Why is Gross Profit not equal to Revenue minus Purchase Spend?</div><div>Purchases that remain unsold sit in Inventory Cost Value (an asset), whereas COGS only counts the cost of goods actually sold via <code>unit_cost_snapshot</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">Q2. How do you prevent division-by-zero errors in PHP analytics?</div><div>Every ratio (Margin %, AOV, Category Share %, Asset Utilization %) explicitly guards the denominator (e.g., <code>$revenue &gt; 0 ? ... : 0.0</code>).</div></div>
+    <div class="viva-item"><div class="viva-q">Q3. What is CSV Formula Injection and how is it mitigated?</div><div>Payloads starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, or tab can execute formulas in Excel; prepending <code>'</code> forces spreadsheet apps to treat them as plain strings.</div></div>
+  </div>
+</body>
+</html>

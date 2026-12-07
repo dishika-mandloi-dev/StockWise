@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 10: Advanced Features &amp; UI Refinement (Printable Guide)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 26px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul { padding-left: 20px; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise DBMS Documentation &bull; Phase 10</div>
+        <h1>Advanced Features and UI Refinement</h1>
+        <div class="subtitle">Academic Topic No. 44 &bull; Audit Logs, Settings, Persistent Themes, Accessibility &amp; Performance &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Simple Hinglish Concept:</strong> Phase 10 system ko production-polish deta hai: <strong>Audit Logs</strong> (kaun user kya action kar raha hai), <strong>Org Settings</strong> (business name, currency, default theme), <strong>DB-saved Dark/Light mode</strong>, keyboard <strong>Accessibility</strong>, aur faster SQL queries ke liye <strong>Composite Indexes</strong>.
+    </div>
+
+    <h2>1. Implemented Files &amp; Refinements</h2>
+    <table>
+      <thead><tr><th>Area</th><th>Files &amp; Enhancements</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Activity Audit Logs</strong></td><td><code>services/AuditLogService.php</code> (<code>listLogs</code>, secret redaction), <code>api/logs.php</code>, <code>shared/logs_view.php</code>, <code>admin/logs.php</code>, <code>staff/activity.php</code>.</td></tr>
+        <tr><td><strong>Organization &amp; Theme Settings</strong></td><td><code>services/SettingsService.php</code>, <code>api/settings.php</code>, <code>admin/settings.php</code>, <code>assets/js/logs_settings.js</code>.</td></tr>
+        <tr><td><strong>Persistent Light/Dark Mode</strong></td><td><code>includes/layout_header.php</code> + <code>assets/js/ui.js</code>: resolves <code>system</code> via <code>prefers-color-scheme</code> and saves toggle clicks to <code>users.theme_preference</code>.</td></tr>
+        <tr><td><strong>UI &amp; Accessibility</strong></td><td><code>assets/css/base.css</code> (<code>.skip-link</code>, <code>.form-grid-3</code>, <code>prefers-reduced-motion</code>), universal debounced <code>#topbarSearchInput</code> in <code>ui.js</code>, removed duplicate search code in <code>dashboard.js</code>, fixed <code>--color-surface-alt</code> in <code>shared/alerts_view.php</code>.</td></tr>
+        <tr><td><strong>Performance Indexes</strong></td><td><code>database/migrations/004_phase10_performance_indexes.sql</code> on <code>sales</code>, <code>purchases</code>, and <code>stock_transactions</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Role-Based Audit Log Isolation</h2>
+    <ul>
+      <li><strong>Admin:</strong> Views organization-wide events, filters by user/entity/search/dates, and inspects redacted JSON <code>old_values</code> / <code>new_values</code>.</li>
+      <li><strong>Staff:</strong> Restricted server-side to <code>user_id = $_SESSION['user_id']</code> with financial JSON snapshots omitted.</li>
+    </ul>
+
+    <h2>3. Key Viva Questions</h2>
+    <div class="viva-item"><div class="viva-q">Q1. How does StockWise prevent secrets from leaking into audit logs?</div><div><code>AuditLogService::sanitizeValues()</code> recursively replaces sensitive keys (<code>password</code>, <code>_csrf_token</code>, <code>token</code>) with <code>[REDACTED]</code> before JSON encoding.</div></div>
+    <div class="viva-item"><div class="viva-q">Q2. Why add composite indexes starting with <code>organization_id</code>?</div><div>Multi-tenant queries always filter by <code>organization_id</code> first; leading with <code>organization_id</code> allows MySQL to perform tight range scans inside that single tenant's partition of the B-Tree index.</div></div>
+    <div class="viva-item"><div class="viva-q">Q3. How are Light, Dark, and System themes persisted?</div><div><code>ui.js</code> resolves <code>system</code> via <code>prefers-color-scheme</code> and persists manual toggles via CSRF-protected <code>POST /api/settings.php</code> (<code>save_theme</code>) into <code>users.theme_preference</code> and PHP session.</div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 06: Sales and Billing Management (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 06 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Sales &amp; Billing Management</h1>
+        <div class="subtitle">Multi-Product POS, Printable Invoices, Cost Snapshots, Gross Profit &amp; Validated Returns</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 06 implements customer management (plus walk-ins), multi-product POS billing with authoritative server pricing, sequential invoice numbering (<code>INV-YYYYMM-XXXX</code>), printable HTML/CSS bills, atomic stock deduction, historical <code>unit_cost_snapshot</code> gross profit, and validated sales returns.</p>
+
+    <h2>B. Core Integrity &amp; Security Rules</h2>
+    <ul>
+      <li><strong>Authoritative Server Pricing:</strong> JS calculates a live preview only; PHP reads <code>selling_price</code> and <code>weighted_avg_cost</code> from MySQL inside the transaction.</li>
+      <li><strong>Historical Cost Snapshot:</strong> <code>sale_items.unit_cost_snapshot</code> preserves the exact WAC at sale time so future purchase prices never corrupt past profit.</li>
+      <li><strong>Duplicate Submission Guard:</strong> Single-use <code>submit_token</code> prevents accidental double billing (<code>409 Conflict</code>).</li>
+      <li><strong>Strict Staff Confidentiality:</strong> Staff see only their own invoices and never receive <code>total_cost</code>, <code>gross_profit</code>, <code>unit_cost_snapshot</code>, or return/refund controls.</li>
+    </ul>
+
+    <h2>C. Files Created or Modified</h2>
+    <table>
+      <thead>
+        <tr><th>File Path</th><th>Responsibility</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>services/SaleService.php</code></td><td>Customer CRUD, atomic <code>createSale()</code>, RBAC-filtered history/detail &amp; Admin <code>processReturn()</code></td></tr>
+        <tr><td><code>api/sales.php</code></td><td>CSRF-protected JSON API for customers, sales, details &amp; Admin returns</td></tr>
+        <tr><td><code>shared/sales_view.php</code>, <code>admin/sales.php</code>, <code>staff/pos_sales.php</code>, <code>assets/js/sales.js</code></td><td>Shared POS modal, sales summary cards, history filters, customers tab &amp; return dialog</td></tr>
+        <tr><td><code>shared/invoice_print.php</code></td><td>Ownership-verified print-ready HTML/CSS customer invoice</td></tr>
+        <tr><td><code>includes/layout_sidebar.php</code>, <code>admin/dashboard.php</code>, <code>staff/dashboard.php</code></td><td>Activated Sales &amp; POS navigation links and Quick Actions</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Atomic Sale &amp; Return Workflow</h2>
+    <pre>POS Submit -&gt; Claim submit_token -&gt; BEGIN TRANSACTION -&gt; INV-YYYYMM-XXXX
+  -&gt; For each item: InventoryService::applyStockMovement('sale_out', $pdo) [FOR UPDATE]
+  -&gt; Server prices &amp; unit_cost_snapshot -&gt; Insert sale_items -&gt; Update sales totals -&gt; COMMIT
+(Any insufficient stock rolls back ALL items and header cleanly!)</pre>
+
+    <h2>E. Practical Example</h2>
+    <div class="callout">
+      Selling 4 Power Banks (@ ₹200, WAC ₹100) + 2 Stands (@ ₹120, WAC ₹50) generates <code>total = ₹1,040</code>, <code>gross_profit = ₹540</code>, and deducts stock cleanly. Even if a later purchase raises Power Bank WAC to ₹150, this invoice's profit stays ₹540 forever.
+    </div>
+
+    <h2>F. Verification &amp; XAMPP Testing Steps</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase 06 File &amp; RBAC/CSRF Audit</td><td>All 8 new files verified; Admin/Staff guards &amp; CSRF confirmed</td><td class="badge-pass">PASS</td></tr>
+        <tr><td>XAMPP PHP / <code>.env</code> Runtime</td><td><code>php</code> &amp; <code>.env</code> not configured in workspace environment</td><td class="badge-warn">RUN IN LOCAL XAMPP</td></tr>
+      </tbody>
+    </table>
+    <pre>Get-ChildItem -Recurse -Filter *.php | ForEach-Object { C:\xampp\php\php.exe -l $_.FullName }
+C:\xampp\php\php.exe tests\phase06_sale_test.php</pre>
+
+    <h2>G. Viva Preparation (Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. Why store <code>unit_cost_snapshot</code> on <code>sale_items</code>?</div><div>Locks exact cost at sale time so future purchase price fluctuations never alter historical gross profit.</div></div>
+    <div class="viva-item"><div class="viva-q">2. How do you stop price tampering from browser DevTools?</div><div><code>SaleService::createSale()</code> ignores client prices/totals and fetches <code>selling_price</code> directly from MySQL.</div></div>
+    <div class="viva-item"><div class="viva-q">3. How are excessive sales returns prevented?</div><div><code>processReturn()</code> locks <code>sale_items</code> with <code>FOR UPDATE</code>, enforces <code>return_qty &lt;= quantity - returned_quantity</code>, backed by MySQL <code>CHECK</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">4. How does <code>invoice_print.php</code> prevent Staff from printing another user's bill?</div><div><code>getSaleDetail()</code> filters by <code>organization_id</code> and adds <code>AND s.created_by = :uid</code> when role is <code>staff</code>.</div></div>
+
+    <h2>H. Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Next Phase (Phase 07 — Asset Management, Maintenance and Warranty):</strong> Asset registry, single-active-assignment enforcement, Assign/Return/Transfer/Retire lifecycle, Staff "My Assets" + issue reporting, and Maintenance/Warranty logs.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# ============================================================================
+# StockWise - Apache Security & Deployment Hardening (.htaccess)
+# Compatible with XAMPP Apache 2.4+
+# ============================================================================
+
+Options -Indexes
+
+# Block direct HTTP access to hidden files, .env, SQL scripts, docs markdown, and internal PHP directories
+<FilesMatch "(^\.|^composer\.(json|lock)$|\.(sql|md|log|ini|bak|sh)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(config|includes|services|database|tests|docs/phases)(/|$) - [F,L,NC]
+</IfModule>
+
+# Baseline HTTP Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

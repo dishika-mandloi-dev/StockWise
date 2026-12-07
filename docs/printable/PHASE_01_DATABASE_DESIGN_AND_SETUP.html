@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 01: Database Designing and Setup (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    h3 { color: var(--primary-dark); font-size: 15px; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 01 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Database Designing &amp; Setup</h1>
+        <div class="subtitle">MySQL 8.0 (InnoDB, utf8mb4, 3NF) &amp; Reusable PHP PDO Layer</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 01 converts our blueprint into the executable MySQL 8.0 relational database (<code>database/schema.sql</code>), optional demo dataset (<code>database/seed_demo.sql</code>), versioned migration foundation, and a secure PHP PDO connection factory (<code>config/database.php</code>). <em>Agar database design strong ho, toh poori application reliable rehti hai.</em></p>
+    <ul>
+      <li><strong>Problems Solved:</strong> Blocks negative stock via <code>CHECK</code> constraints, enforces max one active assignment per asset via a generated unique column, stops SQL injection with native PDO prepared statements, and prevents deletion of audit logs.</li>
+    </ul>
+
+    <h2>B. Core DBMS &amp; PHP Concepts</h2>
+    <ul>
+      <li><strong>InnoDB &amp; utf8mb4:</strong> InnoDB enables ACID transactions, foreign keys, and row locking (<code>FOR UPDATE</code>); <code>utf8mb4</code> supports all Unicode text and <code>₹</code> currency symbols.</li>
+      <li><strong>Keys:</strong> Surrogate Primary Keys (<code>id</code>), Candidate Keys (<code>users.email</code>, <code>(organization_id, sku)</code>), Foreign Keys (<code>ON DELETE RESTRICT</code> for financial history), and leading-<code>organization_id</code> composite indexes.</li>
+      <li><strong>Normalization (1NF–3NF):</strong> Line items split into child tables (1NF), no partial dependencies (2NF), and category/supplier/settings extracted to dedicated tables (3NF).</li>
+      <li><strong>PHP PDO:</strong> Uses <code>ATTR_EMULATE_PREPARES =&gt; false</code> for real parameterized queries and <code>ERRMODE_EXCEPTION</code> for safe transaction rollbacks.</li>
+    </ul>
+
+    <h2>C. Files Created or Modified</h2>
+    <table>
+      <thead>
+        <tr><th>File Path</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.gitignore</code> &amp; <code>.env.example</code></td><td>Keeps local secrets safe and documents required DB keys</td></tr>
+        <tr><td><code>config/app.php</code> &amp; <code>config/database.php</code></td><td>Native <code>.env</code> parser and Singleton PDO connection factory (<code>getDB()</code>)</td></tr>
+        <tr><td><code>database/schema.sql</code></td><td>Creates <code>stockwise_db</code>: 24 tables, 4 views, 1 stored procedure, 2 audit triggers</td></tr>
+        <tr><td><code>database/seed_demo.sql</code></td><td>Optional 2-organization demo dataset for testing &amp; viva</td></tr>
+        <tr><td><code>database/migrations/README.md</code> &amp; <code>001_initial_schema.sql</code></td><td>Non-destructive versioned migration setup</td></tr>
+        <tr><td><code>tests/phase01_db_test.sql</code> &amp; <code>tests/test_db_connection.php</code></td><td>SQL verification queries and PHP PDO connectivity test</td></tr>
+        <tr><td><code>docs/DATABASE_DESIGN.md</code> &amp; <code>docs/DECISIONS.md</code></td><td>Updated with Mermaid ER diagram, FD/3NF analysis, WAC strategy &amp; ADR-007</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Key Features Implemented</h2>
+    <ul>
+      <li><strong>Single Active Assignment Guard:</strong> <code>asset_assignments.active_asset_guard</code> prevents two unreturned assignments for the same asset at the DB level.</li>
+      <li><strong>4 Analytical Views:</strong> <code>vw_inventory_alerts</code>, <code>vw_expiring_batches</code>, <code>vw_asset_warranty_maintenance</code>, <code>vw_monthly_sales_summary</code>.</li>
+      <li><strong>Restock Stored Procedure:</strong> <code>sp_get_restock_recommendations(p_org_id)</code> computes 30-day average daily sales, lead-time demand, safety stock, and pending <code>'ordered'</code> PO quantities.</li>
+      <li><strong>Audit Immutability Triggers:</strong> <code>trg_stock_transactions_no_delete</code> and <code>trg_activity_logs_no_delete</code> (with zero duplicate stock-mutation triggers!).</li>
+    </ul>
+
+    <h2>E. Important Code Walkthrough</h2>
+    <h3>1. PDO Options (<code>config/database.php</code>)</h3>
+    <pre>$options = [
+    PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   =&gt; false,
+    PDO::ATTR_STRINGIFY_FETCHES  =&gt; false,
+];</pre>
+    <h3>2. Single Active Asset Assignment Constraint (<code>database/schema.sql</code>)</h3>
+    <pre>`active_asset_guard` BIGINT UNSIGNED GENERATED ALWAYS AS (IF(`returned_at` IS NULL, `asset_id`, NULL)) STORED,
+UNIQUE KEY `uq_one_active_assignment` (`active_asset_guard`)</pre>
+
+    <h2>F. Database Architecture &amp; Costing Consistency</h2>
+    <ul>
+      <li><strong>ER Cardinalities:</strong> <code>organizations 1:1 organization_settings</code>; <code>organizations 1:N users/categories/products/assets</code>; <code>purchases M:N products</code> via <code>purchase_items</code>; <code>sales M:N products</code> via <code>sale_items</code>.</li>
+      <li><strong>WAC &amp; Snapshot:</strong> Purchases update <code>weighted_avg_cost</code>; sales copy it to <code>sale_items.unit_cost_snapshot</code> so past profits never shift retroactively.</li>
+      <li><strong>ACID Locking:</strong> Stock updates run inside <code>beginTransaction()</code> with <code>SELECT ... FOR UPDATE</code> inside PHP <code>InventoryService</code>.</li>
+    </ul>
+
+    <h2>G. Transaction Consistency Flow</h2>
+    <pre>getDB() -&gt; beginTransaction() -&gt; SELECT ... FOR UPDATE (row lock)
+  -&gt; Check current_stock &gt;= qty -&gt; Update stock + Insert ledger
+  -&gt; commit() (or rollBack() on error)</pre>
+
+    <h2>H. Practical Example</h2>
+    <div class="callout">
+      If Org #1 buys 10 cables at ₹100 (WAC = ₹100) and sells 2 at ₹249, <code>unit_cost_snapshot</code> records <code>100.00</code> (Profit = ₹298). Even if a later purchase raises WAC to ₹120, the earlier invoice's profit remains ₹298 forever.
+    </div>
+
+    <h2>I. Environment Check Results &amp; Manual Testing Steps</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>MySQL 8.0 Service &amp; Binary</td><td><code>MySQL80</code> Running; <code>mysql.exe Ver 8.0.46</code></td><td class="badge-pass">PASS</td></tr>
+        <tr><td>MySQL Live Root Connect</td><td><code>ERROR 1045 (28000): Access denied</code> (password required)</td><td class="badge-warn">USER ACTION NEEDED</td></tr>
+        <tr><td>PHP 8.x Binary</td><td>Not found in PATH or standard folders</td><td class="badge-warn">NEEDED BEFORE PHASE 02</td></tr>
+        <tr><td><code>schema.sql</code> Audit</td><td>24 tables, 4 views, 1 SP, 2 triggers verified</td><td class="badge-pass">PASS</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Run in PowerShell (with your MySQL password):</strong></p>
+    <pre>&amp; "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p &lt; database\schema.sql
+&amp; "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p &lt; database\seed_demo.sql
+&amp; "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p &lt; tests\phase01_db_test.sql</pre>
+
+    <h2>J. Security Explanation</h2>
+    <p><code>.env</code> is gitignored, PDO native prepared statements block SQL injection, internal <code>PDOException</code> details are logged privately rather than printed to browsers, and DB <code>CHECK</code>/<code>UNIQUE</code>/trigger rules enforce defense in depth.</p>
+
+    <h2>K. Viva Preparation (Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. Why 24 tables in <code>stockwise_db</code>?</div><div>23 domain tables across auth, inventory, purchases, sales, assets, maintenance, alerts, and audit logs, plus <code>schema_migrations</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">2. Why <code>ON DELETE RESTRICT</code> on historical references?</div><div>Prevents deleting a product or user who has past invoices or stock movements; deactivation uses <code>status = 'inactive'</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">3. How does <code>SELECT ... FOR UPDATE</code> preserve ACID isolation?</div><div>Locks the target product row until commit so concurrent checkouts cannot oversell into negative stock.</div></div>
+    <div class="viva-item"><div class="viva-q">4. Why <code>ordered</code> vs <code>confirmed</code> in <code>purchases.status</code>?</div><div><code>ordered</code> tracks pending incoming stock in <code>sp_get_restock_recommendations</code> without double-counting <code>confirmed</code> stock already in <code>current_stock</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">5. Why use triggers only for preventing audit deletion?</div><div>Because PHP <code>InventoryService</code> is the single stock writer; adding stock triggers would duplicate updates.</div></div>
+
+    <h2>L. Student Checklist</h2>
+    <ul>
+      <li>[ ] Import <code>database/schema.sql</code> and <code>database/seed_demo.sql</code> into MySQL 8.0.</li>
+      <li>[ ] Test negative stock &amp; duplicate assignment rejection in <code>tests/phase01_db_test.sql</code>.</li>
+      <li>[ ] Install PHP 8.x with <code>pdo_mysql</code> and run <code>php tests/test_db_connection.php</code>.</li>
+    </ul>
+
+    <h2>M. Limitations &amp; Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Blockers:</strong> Local MySQL password is required to run DDL import, and PHP 8.x must be installed before Phase 02.<br>
+      <strong>Next Phase (Phase 02 — Authentication and Authorization):</strong> Build secure sessions, CSRF protection, RBAC guards, org+admin registration, unified login, staff management, and profile endpoints.
+    </div>
+  </div>
+</body>
+</html>

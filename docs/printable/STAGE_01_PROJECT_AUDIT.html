@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Stage 1: Project Audit Report (Printable)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 24px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; }
+      .print-btn { display: none; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise Integration &amp; Testing &bull; Stage 1</div>
+        <h1>Project Audit Report</h1>
+        <div class="subtitle">PHP 8.3.37 &bull; MySQL 8.0.46 &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout-warn">
+      <strong>Audit Boundary:</strong> Stage 1 verified file completeness, PHP syntax, include/API wiring, and integration gaps without modifying code or marking untested database/browser features as passed.
+    </div>
+
+    <h2>1. Executed Checks</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Observed Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>PHP Version &amp; Extensions</td><td><code>PHP 8.3.37 (cli)</code>; <code>pdo_mysql</code>, <code>mbstring</code>, <code>openssl</code>, <code>json</code>, <code>session</code> enabled</td><td><strong>PASS</strong></td></tr>
+        <tr><td>Full PHP Syntax Lint</td><td><strong>77 / 77</strong> PHP files compiled with <strong>0 syntax errors</strong></td><td><strong>PASS</strong></td></tr>
+        <tr><td>MySQL Client Binary</td><td><code>mysql.exe 8.0.46</code> verified installed</td><td><strong>PASS</strong></td></tr>
+        <tr><td>Includes, Page URLs &amp; API Links</td><td>0 missing <code>require</code>, 0 missing <code>appUrl()</code>/JS/CSS, 0 missing <code>data-*-api</code> targets</td><td><strong>PASS</strong></td></tr>
+        <tr><td>Phase Docs (<code>00</code>–<code>12</code>)</td><td>13 Markdown guides &amp; 13 Printable HTML guides present</td><td><strong>PASS</strong></td></tr>
+        <tr><td><code>.env</code> &amp; Database Import</td><td><code>.env</code> not yet created; <code>stockwise_db</code> import pending Stage 2</td><td><strong>PENDING</strong></td></tr>
+        <tr><td>Apache Document Root</td><td><code>C:\xampp\htdocs\StockWise</code> not yet linked/configured; pending Stage 3</td><td><strong>PENDING</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Integration Gaps Identified for Next Stages</h2>
+    <ul>
+      <li>Create <code>.env</code> from <code>.env.example</code> and import <code>database/schema.sql</code> + migrations <code>002</code>–<code>004</code> into <code>MySQL80</code> (<strong>Stage 2</strong>).</li>
+      <li>Configure Apache / local server root so <code>C:\Users\dell\Downloads\StockWise</code> opens cleanly on <code>localhost</code> (<strong>Stage 3</strong>).</li>
+      <li>Execute all CLI integration suites (<code>tests/phase02</code>–<code>phase11</code>) and browser tests (<strong>Stage 4</strong>).</li>
+    </ul>
+  </div>
+</body>
+</html>

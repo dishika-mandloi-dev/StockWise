@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Stage 5: Security, Regression Testing &amp; Viva Guide (Printable)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 24px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise Security &amp; Regression &bull; Stage 5</div>
+        <h1>Security Audit, Regression Testing &amp; Viva Guide</h1>
+        <div class="subtitle">Project: StockWise (Topic No. 44) &bull; Date: 2026-12-07</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout-warn" style="background:var(--accent-bg); border-left-color:var(--primary);">
+      <strong>Verified Completed:</strong> Automated CLI verification passed locally (<strong>77/77</strong> PHP syntax lint, <strong>12/12</strong> Phase 11 security tests, and <strong>11/11</strong> master suites in <code>run_all_tests.ps1</code> outputting <code>ALL STOCKWISE CLI SUITES PASSED!</code>). Separately, manual browser checks confirmed <code>.env</code>, <code>config/database.php</code>, <code>database/schema.sql</code>, and <code>tests/</code> are blocked with <strong>403 Forbidden</strong>, alongside static code security inspection. <em>(Results reflect tested controls and do not claim absolute security against untested vectors.)</em>
+    </div>
+
+    <h2>1. Core Security Mechanisms</h2>
+    <ul>
+      <li><strong>SQL Injection Defense (<code>config/database.php</code>):</strong> Native PDO prepared statements (<code>ATTR_EMULATE_PREPARES =&gt; false</code>) with named bindings and hardcoded sort/field whitelists.</li>
+      <li><strong>XSS &amp; CSV Safety (<code>includes/helpers.php</code>, <code>assets/js/ui.js</code>, <code>AnalyticsService</code>):</strong> <code>e()</code> HTML encoding in PHP, <code>UI.escapeHtml()</code> in JS, and <code>sanitizeCsvCell()</code> neutralizing <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, and <code>\t</code>.</li>
+      <li><strong>CSRF Protection (<code>includes/csrf.php</code>):</strong> 64-hex random token verified with <code>hash_equals()</code> via <code>verifyCsrfToken()</code> on all 11 POST APIs.</li>
+      <li><strong>Auth &amp; Session Security (<code>AuthService</code>, <code>session.php</code>, <code>auth_guard.php</code>):</strong> <code>password_hash()</code>/<code>password_verify()</code>, 5-attempt / 15-min lockout (<code>login_attempts</code>), <code>session_regenerate_id(true)</code>, <code>HttpOnly</code> + <code>SameSite=Lax</code> cookies, 2-hour idle timeout, and Stage 3 <code>503</code> session preservation on transient DB outages.</li>
+      <li><strong>RBAC, Multi-Tenancy &amp; Server Hardening:</strong> Server-session <code>organization_id</code> isolation, <code>requireRole(['admin'])</code> / <code>['staff']</code> guards, Staff cost/profit/audit redaction, <code>AuditLogService</code> credential redaction, and <code>.htaccess</code> blocking <code>.env</code>, <code>.sql</code>, <code>config/</code>, <code>includes/</code>, <code>services/</code>, <code>database/</code>, and <code>tests/</code>.</li>
+    </ul>
+
+    <h2>2. Stage 5 Verification Results</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Audit / Test Case</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5-01</td><td>Recursive PHP 8.3.37 syntax check across all PHP files</td><td><strong>77/77</strong> PHP files passed with <code>0</code> errors</td><td><strong>PASS (Sandbox)</strong></td></tr>
+        <tr><td>5-02</td><td>Pure-PHP security checks (XSS <code>e()</code>, password hash/verify, CSRF <code>hash_equals()</code>, CSV injection, <code>AuditLogService</code> redaction)</td><td><strong>5/5</strong> checks passed</td><td><strong>PASS (Sandbox)</strong></td></tr>
+        <tr><td>5-03</td><td>Codebase audit (API CSRF/RBAC, page role guards, PDO config, SQL whitelists, JS escaping, <code>.htaccess</code>)</td><td>All controls verified in source; no unpatched issues found</td><td><strong>PASS (Audited)</strong></td></tr>
+        <tr><td>5-04</td><td>Previous bug fixes preserved (<code>503</code> auth guard, <code>initial_stock</code>, <code>applyStockMovement</code> array, <code>invoice_reference</code>, PHP 8.3 date fix)</td><td>Verified intact across files</td><td><strong>PASS (Preserved)</strong></td></tr>
+        <tr><td>5-05</td><td><code>tests\phase11_security_and_regression_test.php</code> (after <code>int(0)</code>/<code>false</code> assertion fix)</td><td>Executed locally against <code>MySQL80</code>: <strong>12/12</strong> checks passed (automated CLI)</td><td><strong>PASS (Automated CLI)</strong></td></tr>
+        <tr><td>5-06</td><td>Complete master regression (<code>tests\run_all_tests.ps1</code>)</td><td>Executed locally: <strong>77/77</strong> lint + <strong>11/11</strong> CLI suites passed (<code>ALL STOCKWISE CLI SUITES PASSED!</code>)</td><td><strong>PASS (Automated CLI)</strong></td></tr>
+        <tr><td>5-07</td><td>Browser direct-access checks (<code>.env</code>, <code>config/database.php</code>, <code>database/schema.sql</code>, <code>tests/</code>)</td><td>Reported blocked with <strong>403 Forbidden</strong> in browser (user-reported check; security mechanisms also verified by source inspection)</td><td><strong>PASS (User Reported)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Local PowerShell Commands</h2>
+    <pre>&amp; 'C:\xampp\php\php.exe' tests\phase11_security_and_regression_test.php
+powershell -ExecutionPolicy Bypass -File tests\run_all_tests.ps1</pre>
+
+    <h2>4. Key Viva Questions &amp; Answers</h2>
+    <ol>
+      <li><strong>How is SQL Injection stopped?</strong> <code>ATTR_EMULATE_PREPARES =&gt; false</code> + named PDO prepared statements treat inputs strictly as data.</li>
+      <li><strong>How is Multi-Tenancy enforced?</strong> Every table stores <code>organization_id</code> and queries filter strictly by server <code>$_SESSION['organization_id']</code>.</li>
+      <li><strong>How does CSRF protection work?</strong> Session-bound 64-hex token sent via <code>X-CSRF-Token</code> and verified via <code>hash_equals()</code> on all POST endpoints.</li>
+      <li><strong>How are concurrent stock updates kept safe?</strong> Inside one atomic <code>PDO</code> transaction with <code>SELECT ... FOR UPDATE</code> row locking and MySQL <code>CHECK (current_stock &gt;= 0)</code>.</li>
+      <li><strong>Why store <code>unit_cost_snapshot</code> on <code>sale_items</code>?</strong> So past gross profit never changes when future purchase prices alter Weighted Average Cost (WAC).</li>
+    </ol>
+  </div>
+</body>
+</html>

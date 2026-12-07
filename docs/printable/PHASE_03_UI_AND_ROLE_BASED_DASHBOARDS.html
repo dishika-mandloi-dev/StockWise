@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 03: Professional UI &amp; Role-Based Dashboards (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    h3 { color: var(--primary-dark); font-size: 15px; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 03 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Professional UI &amp; Role-Based Dashboards</h1>
+        <div class="subtitle">Pure CSS3 Design System, Shared App Shell, Vanilla JS UI Kit &amp; Live MySQL Dashboards</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 03 transforms StockWise into a cohesive SaaS web application using only HTML5, CSS3, Vanilla JS, PHP, and MySQL. It introduces reusable layout partials, Light/Dark CSS variables, responsive navigation, accessible modals/toasts, and live MySQL-driven Admin &amp; Staff Dashboards with honest empty states.</p>
+
+    <h2>B. Core UI &amp; Architecture Concepts</h2>
+    <ul>
+      <li><strong>CSS Custom Properties (<code>tokens.css</code>):</strong> Centralizes Teal (<code>#0d9488</code>) and Dark Navy (<code>#0f172a</code>) design tokens and switches Light/Dark themes via <code>[data-theme="dark"]</code>.</li>
+      <li><strong>Responsive Grid &amp; Drawer:</strong> 4-column KPI grid adapts to 2 columns (tablet) and 1 column (mobile); sidebar collapses on desktop and slides as an off-canvas drawer below <code>960px</code>.</li>
+      <li><strong>Reusable Layout Partials:</strong> <code>layout_header.php</code>, <code>layout_sidebar.php</code>, and <code>layout_footer.php</code> prevent HTML duplication across Admin, Staff, and Shared pages.</li>
+      <li><strong>Accessibility:</strong> Explicit <code>&lt;label for&gt;</code>, <code>aria-expanded</code>, <code>role="dialog"</code>, and <code>Escape</code> key closing.</li>
+    </ul>
+
+    <h2>C. Key Files Created or Modified</h2>
+    <table>
+      <thead>
+        <tr><th>Files</th><th>Role in Phase 03</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>assets/css/tokens.css</code>, <code>base.css</code>, <code>layout.css</code>, <code>components.css</code>, <code>landing.css</code></td><td>Modular CSS3 design system (Teal/Navy, Light/Dark, responsive tables, modals &amp; toasts)</td></tr>
+        <tr><td><code>includes/icons.php</code>, <code>layout_sidebar.php</code>, <code>layout_header.php</code>, <code>layout_footer.php</code></td><td>20 inline SVG icons + role-aware shared shell, topbar, notifications &amp; profile menu</td></tr>
+        <tr><td><code>assets/js/api.js</code>, <code>ui.js</code>, <code>dashboard.js</code></td><td>CSRF-aware Fetch wrapper, modals/confirms/toasts/states, and live dashboard DOM renderer</td></tr>
+        <tr><td><code>services/DashboardService.php</code> &amp; <code>api/dashboard.php</code></td><td>MySQL aggregate KPIs, activity logs &amp; notifications strictly scoped by org &amp; role</td></tr>
+        <tr><td><code>public/index.php</code>, <code>login.php</code>, <code>register.php</code>, <code>admin/dashboard.php</code>, <code>staff/dashboard.php</code>, <code>admin/staff.php</code>, <code>shared/profile.php</code></td><td>Upgraded public &amp; authenticated pages using the unified UI kit and modals</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Database Tables &amp; Data Flow</h2>
+    <p><strong>Tables Queried:</strong> <code>organization_settings</code>, <code>products</code>, <code>product_batches</code>, <code>sales</code>, <code>stock_transactions</code>, <code>assets</code>, <code>asset_assignments</code>, <code>asset_issues</code>, <code>users</code>, <code>activity_logs</code>, and <code>notifications</code> — every query filtered by <code>organization_id = :org_id</code>.</p>
+    <pre>Browser Dashboard -&gt; dashboard.js -&gt; StockWiseAPI.get('/api/dashboard.php')
+  -&gt; requireAuth(true) -&gt; DashboardService::getAdminDashboard() / getStaffDashboard()
+  -&gt; MySQL PDO Prepared Aggregates -&gt; JSON Response -&gt; Escaped DOM Rendering</pre>
+
+    <h2>E. Key Fix &amp; Confidentiality Rule</h2>
+    <div class="callout">
+      <strong>Strict Staff Confidentiality:</strong> <code>DashboardService::getStaffDashboard()</code> omits <code>weighted_avg_cost</code>, <code>total_inventory_value</code>, org-wide <code>monthly_sales</code>, and <code>monthly_gross_profit</code> from SQL and JSON. Also, expiry cutoff dates are computed in PHP (<code>$cutoffDate</code>) for strict native prepared-statement compatibility.
+    </div>
+
+    <h2>F. Testing Results &amp; Manual Verification in XAMPP</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SVG Icon &amp; RBAC/CSRF Audit</td><td>0 missing icons; all protected pages/APIs enforce <code>requireRole</code> / <code>requireAuth</code></td><td class="badge-pass">PASS</td></tr>
+        <tr><td>XAMPP PHP / <code>.env</code> Check</td><td><code>php</code> and <code>C:\xampp\php\php.exe</code> not found in environment; no <code>.env</code> yet</td><td class="badge-warn">USER XAMPP SETUP NEEDED</td></tr>
+        <tr><td><code>tests/phase03_dashboard_test.php</code></td><td>Authored and ready to execute once XAMPP PHP + <code>.env</code> + <code>schema.sql</code> are active</td><td class="badge-warn">PENDING RUNTIME</td></tr>
+      </tbody>
+    </table>
+    <pre>Get-ChildItem -Recurse -Filter *.php | ForEach-Object { C:\xampp\php\php.exe -l $_.FullName }
+C:\xampp\php\php.exe tests\phase03_dashboard_test.php</pre>
+
+    <h2>G. Viva Preparation (Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. How does Dark Mode work without CSS frameworks?</div><div>CSS custom properties in <code>:root</code> are overridden under <code>[data-theme="dark"]</code>, toggled via JavaScript and saved in <code>localStorage</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">2. Why use <code>COALESCE(SUM(...), 0)</code> in Dashboard SQL?</div><div>SQL <code>SUM()</code> returns <code>NULL</code> when a table has zero matching rows; <code>COALESCE</code> ensures numeric <code>0</code> for KPI cards.</div></div>
+    <div class="viva-item"><div class="viva-q">3. How does <code>layout_sidebar.php</code> protect Staff permissions?</div><div>It checks server-side <code>currentUserRole()</code> and omits Admin navigation items; PHP page/API guards enforce 403 on direct URLs.</div></div>
+    <div class="viva-item"><div class="viva-q">4. How does <code>dashboard.js</code> prevent XSS?</div><div>All dynamic values use <code>textContent</code> or <code>StockWiseUI.escapeHtml()</code> before DOM insertion.</div></div>
+    <div class="viva-item"><div class="viva-q">5. Why compute <code>$cutoffDate</code> in PHP for expiring batches?</div><div>Binding a standard <code>Y-m-d</code> date parameter avoids native prepared-statement quirks inside MySQL <code>INTERVAL :days DAY</code>.</div></div>
+
+    <h2>H. Limitations &amp; Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Blocker:</strong> Runtime PHP/MySQL/browser tests await local XAMPP + <code>.env</code> configuration.<br>
+      <strong>Next Phase (Phase 04 — Inventory Management):</strong> Build <code>InventoryService</code> (atomic row locking + stock ledger), product/category CRUD, batch tracking, and Admin/Staff inventory views.
+    </div>
+  </div>
+</body>
+</html>

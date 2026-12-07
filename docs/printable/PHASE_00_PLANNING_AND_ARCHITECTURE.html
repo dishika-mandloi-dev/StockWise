@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 00: Project Planning and Architecture (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--navy);
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    h3 {
+      color: var(--primary-dark);
+      font-size: 15px;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12.5px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .layer-stack {
+      display: grid;
+      gap: 8px;
+    }
+    .layer {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+    .viva-item {
+      border-bottom: 1px dashed var(--border);
+      padding: 8px 0;
+      page-break-inside: avoid;
+    }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 00 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Project Planning &amp; Architecture</h1>
+        <div class="subtitle">Smart Stock &amp; Asset Management System | Stack: HTML5, CSS3, Vanilla JS, PHP 8.x, MySQL 8.0</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 00 establishes the complete engineering blueprint before writing any SQL or PHP code. <em>Seedha coding shuru karne ke bajay</em> (instead of jumping straight into coding), planning our folder architecture, 3NF database tables, security boundaries, and roadmap upfront prevents duplicate code, broken foreign keys, and data leaks.</p>
+    <ul>
+      <li><strong>Problems Solved:</strong> Enforces strict zero-framework technology rules, separates saleable inventory from physical assets, designs multi-tenant isolation (<code>organization_id</code>), prevents double stock deduction, and audits the Windows setup.</li>
+      <li><strong>Completed Deliverables:</strong> <code>AGENTS.md</code>, <code>README.md</code>, 10 persistent context/design docs in <code>docs/</code>, this printable study guide, and its Markdown companion.</li>
+    </ul>
+
+    <h2>B. Concepts Required to Understand This Phase</h2>
+    <ul>
+      <li><strong>HTML5 / CSS3 / Vanilla JS (Frontend):</strong> Runs in the browser. HTML builds structure, CSS handles responsive layout &amp; print bills, and Vanilla JS uses the native <code>Fetch API</code> + <code>&lt;canvas&gt;</code>/<code>&lt;svg&gt;</code> for interactive dashboards.</li>
+      <li><strong>PHP 8.x &amp; MySQL 8.0 (Backend &amp; Database):</strong> PHP runs securely on the server (sessions, password hashing, RBAC checks, business logic) and communicates with MySQL InnoDB using PDO prepared statements.</li>
+      <li><strong>Multi-Tenancy:</strong> One shared database (<code>stockwise_db</code>) serving multiple organizations, where every tenant row has <code>organization_id</code> and PHP always reads <code>$_SESSION['organization_id']</code>.</li>
+      <li><strong>RBAC (Role-Based Access Control):</strong> Separating <code>admin</code> (full business + financial access) from <code>staff</code> (billing, stock operations, own assigned assets — zero access to purchase prices or gross profit).</li>
+      <li><strong>Normalization (1NF, 2NF, 3NF):</strong> Splitting repeating line items into child tables and separating category/supplier/settings entities so there are no partial or transitive dependencies.</li>
+      <li><strong>Inventory vs Physical Assets:</strong> <code>products</code> are bulk items bought and sold repeatedly; <code>assets</code> are individually identifiable company property (laptops, printers) assigned to staff with warranty and maintenance tracking.</li>
+    </ul>
+
+    <h2>C. Files Created in Phase 00</h2>
+    <table>
+      <thead>
+        <tr><th>File Path</th><th>Purpose &amp; Responsibility</th><th>Connects To</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>AGENTS.md</code></td><td>Permanent tech restrictions, security &amp; phase-gating rules</td><td>All Phases 01–12</td></tr>
+        <tr><td><code>README.md</code></td><td>Project overview, folder map &amp; documentation index</td><td>All docs</td></tr>
+        <tr><td><code>docs/PROJECT_CONTEXT.md</code></td><td>Living summary of modules, roles &amp; current environment</td><td><code>HANDOFF.md</code></td></tr>
+        <tr><td><code>docs/REQUIREMENTS.md</code></td><td>Functional requirements &amp; Admin vs Staff RBAC matrix</td><td><code>ARCHITECTURE.md</code></td></tr>
+        <tr><td><code>docs/ARCHITECTURE.md</code></td><td>4-layer architecture, directory tree, request flow &amp; UI tokens</td><td><code>services/</code>, <code>api/</code></td></tr>
+        <tr><td><code>docs/DATABASE_DESIGN.md</code></td><td>23-table 3NF MySQL schema, constraints, views &amp; procedure spec</td><td>Phase 01 <code>schema.sql</code></td></tr>
+        <tr><td><code>docs/DEVELOPMENT_ROADMAP.md</code></td><td>Structured milestone plan from Phase 00 through Phase 12</td><td><code>PROGRESS.md</code></td></tr>
+        <tr><td><code>docs/DECISIONS.md</code></td><td>Architecture Decision Records (ADRs) explaining <em>why</em></td><td>Viva defense</td></tr>
+        <tr><td><code>docs/PROGRESS.md</code> / <code>CHANGELOG.md</code> / <code>TESTING_LOG.md</code> / <code>HANDOFF.md</code></td><td>Progress checklist, change history, verified test log &amp; next-phase handoff</td><td>Every phase</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Feature-by-Feature Design Summary</h2>
+    <ul>
+      <li><strong>Unified Auth + Role Routing:</strong> Public registration creates an organization + initial Admin only. Common login detects role and redirects to <code>admin/dashboard.php</code> or <code>staff/dashboard.php</code>.</li>
+      <li><strong>Weighted Average Cost (WAC) &amp; Cost Snapshot:</strong> On confirmed purchase, <code>weighted_avg_cost</code> updates; on sale, <code>sale_items.unit_cost_snapshot</code> locks the cost at sale time so historical gross profit never changes later.</li>
+      <li><strong>Transparent Rule-Based Restock Formula:</strong> <code>Suggested Qty = max(0, (Avg Daily Sales * Lead Time + Safety Stock) - (Current Stock + Pending Confirmed Incoming))</code>.</li>
+      <li><strong>Single Active Asset Assignment Guard:</strong> Prevents assigning one physical asset to two employees at the same time at both PHP and MySQL levels.</li>
+    </ul>
+
+    <h2>E. Important Specification Walkthrough</h2>
+    <p>Key database guard planned in <code>docs/DATABASE_DESIGN.md</code> for <code>asset_assignments</code>:</p>
+    <pre>active_asset_guard BIGINT UNSIGNED GENERATED ALWAYS AS (IF(returned_at IS NULL, asset_id, NULL)) STORED,
+UNIQUE KEY uq_one_active_assignment (active_asset_guard)</pre>
+    <p><em>Why this works:</em> While an asset is unreturned (<code>returned_at IS NULL</code>), the generated column holds <code>asset_id</code>, so MySQL's <code>UNIQUE</code> index rejects a duplicate active assignment. Once returned, it becomes <code>NULL</code>, and MySQL allows multiple <code>NULL</code> rows for complete history.</p>
+
+    <h2>F. Database Explanation (23-Table 3NF Blueprint)</h2>
+    <table>
+      <thead>
+        <tr><th>Domain</th><th>Planned Tables (InnoDB, utf8mb4)</th><th>Key Integrity Rules</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tenant &amp; Auth</td><td><code>organizations</code>, <code>organization_settings</code>, <code>users</code>, <code>login_attempts</code></td><td><code>UNIQUE(email)</code> on users; 1:1 settings table</td></tr>
+        <tr><td>Inventory</td><td><code>categories</code>, <code>products</code>, <code>product_batches</code>, <code>stock_transactions</code></td><td><code>CHECK(current_stock &gt;= 0)</code>, <code>UNIQUE(organization_id, sku)</code></td></tr>
+        <tr><td>Purchases</td><td><code>suppliers</code>, <code>purchases</code>, <code>purchase_items</code></td><td><code>DECIMAL(12,2)</code> prices; updates stock + WAC via PHP transaction</td></tr>
+        <tr><td>Sales &amp; Returns</td><td><code>customers</code>, <code>sales</code>, <code>sale_items</code>, <code>sales_returns</code>, <code>sales_return_items</code></td><td><code>unit_cost_snapshot</code> locks historical gross profit</td></tr>
+        <tr><td>Assets &amp; Maint.</td><td><code>asset_categories</code>, <code>assets</code>, <code>asset_assignments</code>, <code>maintenance_records</code>, <code>asset_issues</code></td><td><code>UNIQUE(organization_id, asset_code)</code> + single active assignment guard</td></tr>
+        <tr><td>Alerts &amp; Audit</td><td><code>notifications</code>, <code>activity_logs</code></td><td>Deduplicated alerts + immutable JSON audit logs</td></tr>
+      </tbody>
+    </table>
+
+    <h2>G. Workflow Diagram (4-Layer Architecture)</h2>
+    <div class="diagram-box">
+      <div class="layer-stack">
+        <div class="layer"><strong>1. Presentation (Browser):</strong> HTML5 + CSS3 + Vanilla JS (<code>fetch</code> with <code>X-CSRF-Token</code>)</div>
+        <div class="layer"><strong>2. Controller (<code>api/*.php</code>):</strong> <code>requireAuth()</code>, <code>requireRole()</code>, <code>verifyCsrfToken()</code>, binds <code>$_SESSION['organization_id']</code></div>
+        <div class="layer"><strong>3. Business Services (<code>services/*.php</code>):</strong> Atomic <code>PDO::beginTransaction()</code> + <code>SELECT ... FOR UPDATE</code> row locking</div>
+        <div class="layer"><strong>4. MySQL 8.0 (InnoDB):</strong> 23 normalized tables, <code>CHECK</code> &amp; <code>FK</code> constraints, SQL Views &amp; <code>sp_get_restock_recommendations</code></div>
+      </div>
+    </div>
+
+    <h2>H. Practical Example (Planned Sale Flow)</h2>
+    <div class="callout">
+      <strong>Scenario:</strong> Staff member Rahul sells <strong>5 strips</strong> of Paracetamol (Selling: ₹30, WAC: ₹18.50, Stock: 20) in Organization #1.<br>
+      1. JS sends <code>{ product_id: 12, qty: 5 }</code> with CSRF header.<br>
+      2. PHP reads <code>organization_id = 1</code> from session (ignores any client org ID).<br>
+      3. <code>SaleService</code> locks product row (<code>FOR UPDATE</code>), checks <code>20 &gt;= 5</code>, deducts stock to <code>15</code>, writes <code>sale_items</code> with <code>unit_cost_snapshot = 18.50</code>, and logs <code>sale_out (-5)</code> in <code>stock_transactions</code>.<br>
+      4. Invoice prints cleanly, and Rahul never sees the ₹18.50 cost or ₹57.50 gross profit!
+    </div>
+
+    <h2>I. Testing Instructions &amp; Environment Audit</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Workspace directory check</td><td>Clean workspace initialized with Phase 00 docs</td><td class="badge-pass">PASS</td></tr>
+        <tr><td>Git check (<code>git --version</code>)</td><td><code>git version 2.56.0.windows.2</code></td><td class="badge-pass">PASS</td></tr>
+        <tr><td>MySQL Server 8.0 binary</td><td>Found at <code>C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe</code></td><td class="badge-pass">PASS</td></tr>
+        <tr><td>MySQL service status</td><td>Needs manual check in Windows <code>services.msc</code> (<code>MySQL80</code>)</td><td class="badge-warn">MANUAL CHECK</td></tr>
+        <tr><td>PHP 8.x check</td><td>Not found in PATH or standard folders</td><td class="badge-warn">NEEDED BEFORE PHASE 02</td></tr>
+      </tbody>
+    </table>
+
+    <h2>J. Security Explanation</h2>
+    <ul>
+      <li><strong>No Client-Trusted IDs:</strong> Browser-sent <code>organization_id</code> or <code>role</code> values are always ignored; PHP uses server-side <code>$_SESSION</code>.</li>
+      <li><strong>Zero Cost Leakage:</strong> Staff SQL queries never select <code>purchase_price</code> or <code>weighted_avg_cost</code>.</li>
+      <li><strong>SQLi, XSS &amp; CSRF Defense:</strong> PDO prepared statements, <code>htmlspecialchars()</code>, per-session CSRF tokens, <code>password_hash()</code>, and login rate limiting.</li>
+    </ul>
+
+    <h2>K. Viva Preparation (12 Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. Why InnoDB instead of MyISAM?</div><div>InnoDB provides ACID transactions, foreign keys, and row-level locking (<code>FOR UPDATE</code>) needed to prevent negative stock.</div></div>
+    <div class="viva-item"><div class="viva-q">2. How is the schema normalized to 3NF?</div><div>Line items are in child tables (1NF), tables use single PKs without partial dependencies (2NF), and category/supplier/settings details live in dedicated tables (3NF).</div></div>
+    <div class="viva-item"><div class="viva-q">3. Why store <code>unit_cost_snapshot</code> in <code>sale_items</code>?</div><div>It preserves historical cost at sale time so future purchase price changes never corrupt past gross profit reports.</div></div>
+    <div class="viva-item"><div class="viva-q">4. Why <code>DECIMAL(12,2)</code> instead of <code>FLOAT</code>?</div><div><code>DECIMAL</code> stores exact base-10 money values without binary floating-point rounding errors.</div></div>
+    <div class="viva-item"><div class="viva-q">5. How do you prevent double active asset assignments?</div><div>Using both a PHP transaction check and MySQL 8.0's generated column <code>active_asset_guard</code> with a <code>UNIQUE</code> index.</div></div>
+    <div class="viva-item"><div class="viva-q">6. Why avoid stock-updating MySQL triggers alongside PHP?</div><div>To follow one single stock mutation path (<code>InventoryService</code>) and prevent accidental double-counting.</div></div>
+    <div class="viva-item"><div class="viva-q">7. Difference between <code>products</code> and <code>assets</code>?</div><div><code>products</code> are bulk saleable goods; <code>assets</code> are individually tracked internal items with assignments, warranties, and repairs.</div></div>
+    <div class="viva-item"><div class="viva-q">8. How is multi-tenant isolation enforced?</div><div>Every tenant table has <code>organization_id</code>, and every query filters by <code>$_SESSION['organization_id']</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">9. What is Weighted Average Cost (WAC)?</div><div><code>(Old Stock * Old WAC + New Qty * New Cost) / (Old Stock + New Qty)</code> recalculated upon purchase confirmation.</div></div>
+    <div class="viva-item"><div class="viva-q">10. How does Smart Restock work without AI?</div><div>Deterministic formula using 30-day average daily sales, supplier lead time, safety stock, and pending confirmed stock.</div></div>
+    <div class="viva-item"><div class="viva-q">11. Why is user email globally unique?</div><div>Allows one unified login screen without requiring an organization code input.</div></div>
+    <div class="viva-item"><div class="viva-q">12. Why deactivate instead of deleting products?</div><div>Foreign keys (<code>ON DELETE RESTRICT</code>) preserve past invoices, stock ledgers, and audit integrity.</div></div>
+
+    <h2>L. Student Learning Checklist &amp; Exercises</h2>
+    <ul>
+      <li>[ ] Understand Inventory (<code>products</code>) vs Assets (<code>assets</code>) separation.</li>
+      <li>[ ] Understand server-side <code>$_SESSION['organization_id']</code> isolation.</li>
+      <li>[ ] Exercise: Sketch the ER diagram for <code>organizations</code>, <code>products</code>, <code>sales</code>, and <code>assets</code>.</li>
+      <li>[ ] Exercise: Verify <code>MySQL80</code> is running in Windows Services before Phase 01.</li>
+    </ul>
+
+    <h2>M. Limitations &amp; Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Note:</strong> No SQL or PHP application files have been written in Phase 00. PHP 8.x is not yet installed on this Windows machine (needed starting Phase 02).<br>
+      <strong>Next Phase (Phase 01 — Database Designing and Setup):</strong> Write <code>database/schema.sql</code>, optional <code>database/seed_demo.sql</code>, and execute/test them in MySQL 8.0.
+    </div>
+  </div>
+</body>
+</html>

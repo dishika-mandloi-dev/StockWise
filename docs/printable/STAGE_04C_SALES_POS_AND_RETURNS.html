@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Stage 4C: Sales, POS &amp; Returns Testing (Printable)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 24px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise Functional Testing &bull; Stage 4C</div>
+        <h1>Sales, POS &amp; Returns</h1>
+        <div class="subtitle">Browser Tenant: Apex Retail &amp; Electronics (Demo) &bull; Date: 2026-12-06</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout-warn" style="background:var(--accent-bg); border-left-color:var(--primary);">
+      <strong>Verified Completed:</strong> PHP syntax lint (<strong>7/7</strong>), pure-PHP validation checks (<strong>8/8</strong>), local CLI suite (<code>tests\phase06_sale_test.php</code> <strong>15/15</strong>), and manual browser testing using Apex Staff and Admin accounts (customer creation, multi-product POS billing, invoice generation, and product return) all completed successfully. <em>(Specific financial values and stock quantities from manual browser runs were not independently verified.)</em>
+    </div>
+
+    <h2>1. Key Business &amp; Integrity Mechanisms</h2>
+    <ul>
+      <li><strong>Atomic Multi-Item POS (<code>SaleService::createSale</code>):</strong> Reads authoritative <code>selling_price</code> and <code>weighted_avg_cost</code> from MySQL, locks product rows via <code>SELECT ... FOR UPDATE</code> inside a single <code>PDO</code> transaction, and rolls back completely if any product has insufficient stock.</li>
+      <li><strong>Historical Profit Snapshot:</strong> Freezes <code>unit_cost_snapshot</code> on every <code>sale_items</code> row so past gross profit never changes when future purchase prices change.</li>
+      <li><strong>Idempotency (<code>submit_token</code>):</strong> Duplicate submissions with an already-used token return HTTP <code>409</code> instead of double-deducting inventory.</li>
+      <li><strong>Admin-Only Returns (<code>SaleService::processReturn</code>):</strong> Guarded by <code>requireRole(['admin'], true)</code> in <code>api/sales.php</code>; prevents returning above <code>quantity - returned_quantity</code> and restores stock via <code>InventoryService::applyStockMovement('sale_return')</code> when <code>restocked = 1</code>.</li>
+      <li><strong>Staff RBAC Privacy:</strong> <code>SaleService</code> and <code>api/sales.php</code> strip <code>total_cost</code>, <code>gross_profit</code>, <code>unit_cost_snapshot</code>, <code>line_profit</code>, and customer <code>total_spent</code> for non-admin users, and scope Staff history/printable invoices to <code>created_by = $userId</code>.</li>
+    </ul>
+
+    <h2>2. Stage 4C Functional Test Results</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Check / Test Case</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>4C-01</td><td>PHP 8.3.37 syntax lint across all 7 Stage 4C PHP files</td><td><code>0</code> syntax errors (<code>ALL_7_LINT_PASS</code>)</td><td><strong>PASS (Sandbox)</strong></td></tr>
+        <tr><td>4C-02</td><td>Pure-PHP validation checks (<code>createCustomer</code> empty name/bad email <code>422</code>; <code>createSale</code> empty items/negative discount/negative tax <code>422</code>; <code>processReturn</code> missing <code>sale_id</code>/blank reason/empty items <code>422</code>)</td><td><strong>8/8</strong> validation rejections returned HTTP <code>422</code></td><td><strong>PASS (Sandbox)</strong></td></tr>
+        <tr><td>4C-03</td><td>Code inspection of <code>api/sales.php</code>, <code>shared/invoice_print.php</code>, <code>assets/js/sales.js</code>, and <code>services/SaleService.php</code></td><td>Admin return guard, Staff cost/profit redaction, <code>FOR UPDATE</code> locking, and payload alignment verified</td><td><strong>PASS (Inspected)</strong></td></tr>
+        <tr><td>4C-04</td><td><code>tests\phase06_sale_test.php</code> (MySQL 8.0 POS, <code>409</code> submit token, rollback, <code>unit_cost_snapshot</code>, returns, RBAC)</td><td>Executed locally against <code>MySQL80</code>: <strong>15/15</strong> assertions passed</td><td><strong>PASS (User Verified)</strong></td></tr>
+        <tr><td>4C-05</td><td>Live browser test with <code>Apex Retail &amp; Electronics (Demo)</code> Admin &amp; Staff accounts</td><td>Customer creation, multi-product POS billing, invoice generation, and product return reported successful <em>(specific financial totals/stock quantities not independently verified)</em></td><td><strong>PASS (User Reported)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Local CLI Command &amp; Browser Verification Steps</h2>
+    <pre>&amp; 'C:\xampp\php\php.exe' tests\phase06_sale_test.php</pre>
+    <ol>
+      <li><strong>Staff POS (<code>staff.apex@stockwise.local</code>):</strong> Open <code>staff/pos_sales.php</code>, verify zero profit/cost columns or customer <code>total_spent</code>, create a customer + multi-item bill, print <code>shared/invoice_print.php</code>, test over-stock rejection (zero stock loss), and confirm Return action is unavailable.</li>
+      <li><strong>Admin Returns &amp; Profit (<code>admin.apex@stockwise.local</code>):</strong> Open <code>admin/sales.php</code>, verify <code>total_cost</code> &amp; <code>gross_profit</code>, process a return (test blank reason / over-return rejection, then valid restock return), and verify stock restores + invoice status updates to <code>partially_returned</code> or <code>returned</code>.</li>
+    </ol>
+  </div>
+</body>
+</html>

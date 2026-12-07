@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 05: Supplier &amp; Purchase Management (Printable Guide)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 36px 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: var(--primary-dark); }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      page-break-after: avoid;
+    }
+    p, li { margin-bottom: 6px; }
+    ul, ol { padding-left: 20px; }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    .viva-item { border-bottom: 1px dashed var(--border); padding: 8px 0; page-break-inside: avoid; }
+    .viva-q { font-weight: 700; color: var(--navy); }
+    .badge-pass { color: #059669; font-weight: 700; }
+    .badge-warn { color: #d97706; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header class="doc-header">
+      <div>
+        <span class="doc-badge">Phase 05 • DBMS Mini Project (Topic No. 44)</span>
+        <h1>StockWise — Supplier &amp; Purchase Management</h1>
+        <div class="subtitle">Multi-Product Purchase Orders, Atomic Stock Receipt, WAC Updates &amp; Supplier Dues</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </header>
+
+    <h2>A. Phase Overview</h2>
+    <p><strong>Purpose:</strong> Phase 05 implements vendor management (<code>suppliers</code>), multi-product purchase orders (<code>purchases</code> + <code>purchase_items</code>), payment status &amp; dues tracking, and atomic purchase confirmation that increases inventory <strong>once</strong> via <code>InventoryService::applyStockMovement()</code> and recalculates Weighted Average Cost (WAC).</p>
+
+    <h2>B. Relationships, Tables &amp; Cost Strategy</h2>
+    <ul>
+      <li><strong>1:N Relationships:</strong> <code>suppliers 1:N purchases</code> and <code>purchases 1:N purchase_items</code> (resolving <code>purchases M:N products</code>).</li>
+      <li><strong>Order Statuses:</strong> <code>draft</code> / <code>ordered</code> (stock unchanged; <code>ordered</code> counts as pending incoming stock) &rarr; <code>confirmed</code> (stock increased + WAC updated) or <code>cancelled</code>.</li>
+      <li><strong>WAC Formula:</strong> <code>New WAC = ((Old Stock * Old WAC) + (Purchased Qty * Unit Cost)) / (Old Stock + Purchased Qty)</code>.</li>
+      <li><strong>Admin-Only Access:</strong> Protected by <code>requireRole(['admin'])</code> so Staff cannot view confidential purchase unit costs or vendor dues.</li>
+    </ul>
+
+    <h2>C. Files Created or Modified</h2>
+    <table>
+      <thead>
+        <tr><th>File Path</th><th>Responsibility</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>services/PurchaseService.php</code></td><td>Supplier CRUD/history, multi-item POs, atomic <code>confirmPurchase()</code>, cancel &amp; <code>recordPayment()</code></td></tr>
+        <tr><td><code>api/suppliers.php</code> &amp; <code>api/purchases.php</code></td><td>Admin-only CSRF-protected JSON APIs</td></tr>
+        <tr><td><code>admin/suppliers.php</code>, <code>admin/purchases.php</code>, <code>assets/js/purchases.js</code></td><td>Vendor directory, purchase summary cards, filterable history &amp; multi-line PO modal</td></tr>
+        <tr><td><code>includes/layout_sidebar.php</code>, <code>services/DashboardService.php</code>, <code>admin/dashboard.php</code></td><td>Activated Admin navigation and live monthly purchases / pending dues KPIs</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D. Atomic Purchase-to-Stock Flow</h2>
+    <pre>Admin Confirm -&gt; BEGIN TRANSACTION -&gt; SELECT ... FROM purchases FOR UPDATE
+  |-- If status == 'confirmed' -&gt; ROLLBACK + HTTP 409 (Duplicate blocked!)
+  '-- For each purchase_item:
+        InventoryService::applyStockMovement('purchase_in', recalculate_wac=true, $pdo)
+      UPDATE purchases SET status='confirmed' -&gt; COMMIT</pre>
+
+    <h2>E. Practical Example</h2>
+    <div class="callout">
+      Product has 10 units at WAC ₹100. Confirming a purchase of 10 units at ₹120 increases stock once to 20 units and updates WAC to <code>(1000 + 1200) / 20 = ₹110.00</code>. Re-confirming the same PO is rejected with HTTP <code>409</code>.
+    </div>
+
+    <h2>F. Verification &amp; XAMPP Testing Steps</h2>
+    <table>
+      <thead>
+        <tr><th>Check</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Phase 05 File &amp; RBAC Audit</td><td>All 7 new files verified; <code>requireRole(['admin'])</code> &amp; <code>verifyCsrfToken()</code> confirmed</td><td class="badge-pass">PASS</td></tr>
+        <tr><td>XAMPP PHP / <code>.env</code> Runtime</td><td><code>php</code> &amp; <code>.env</code> not configured in workspace environment</td><td class="badge-warn">RUN IN LOCAL XAMPP</td></tr>
+      </tbody>
+    </table>
+    <pre>Get-ChildItem -Recurse -Filter *.php | ForEach-Object { C:\xampp\php\php.exe -l $_.FullName }
+C:\xampp\php\php.exe tests\phase05_purchase_test.php</pre>
+
+    <h2>G. Viva Preparation (Key Questions)</h2>
+    <div class="viva-item"><div class="viva-q">1. How do you prevent double stock increase on purchase confirmation?</div><div><code>confirmPurchaseInternal()</code> locks the purchase header with <code>FOR UPDATE</code> and rejects already-confirmed POs with <code>409</code>, while delegating stock updates solely to <code>InventoryService</code>.</div></div>
+    <div class="viva-item"><div class="viva-q">2. Why store <code>unit_cost</code> on <code>purchase_items</code>?</div><div>Preserves the exact historical purchase cost per invoice even after future costs change.</div></div>
+    <div class="viva-item"><div class="viva-q">3. How are pending supplier payments tracked?</div><div><code>purchases</code> tracks <code>total_amount</code>, <code>paid_amount</code>, and <code>payment_status</code> (<code>pending</code>/<code>partial</code>/<code>paid</code>); <code>recordPayment()</code> rejects overpayments.</div></div>
+    <div class="viva-item"><div class="viva-q">4. Why are Suppliers &amp; Purchases hidden from Staff?</div><div>They expose wholesale unit costs and financial payables restricted strictly to <code>admin</code>.</div></div>
+
+    <h2>H. Next Phase</h2>
+    <div class="callout-warn">
+      <strong>Next Phase (Phase 06 — Sales and Billing):</strong> Customer management + walk-ins, multi-product POS sales, unique invoice numbers, printable HTML/CSS bills, historical <code>unit_cost_snapshot</code> gross profit, and validated Sales Returns.
+    </div>
+  </div>
+</body>
+</html>

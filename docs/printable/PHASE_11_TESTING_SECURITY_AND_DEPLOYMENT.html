@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Phase 11: Testing, Security Audit &amp; Deployment Prep (Printable Guide)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 26px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); page-break-after: avoid; }
+    p, li { margin-bottom: 6px; }
+    ul { padding-left: 20px; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise DBMS Documentation &bull; Phase 11</div>
+        <h1>Testing, Security Audit &amp; Deployment Preparation</h1>
+        <div class="subtitle">Academic Topic No. 44 &bull; Supported: PHP 8.1+ &amp; MySQL 8.0.x (Verified 8.0.46 Win64) &bull; Date: 2026-12-05</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout-warn">
+      <strong>Honest Execution Notice:</strong> Static security, RBAC, CSRF, and file audits completed and MySQL <code>8.0.46</code> binary was verified. Because PHP/XAMPP and <code>.env</code> are absent in this workspace, live CLI &amp; browser tests must be executed by the student in XAMPP using <code>tests\run_all_tests.ps1</code> before production use.
+    </div>
+
+    <h2>1. Security Audit Matrix</h2>
+    <table>
+      <thead><tr><th>Threat</th><th>Defense in StockWise</th><th>Audit Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SQL Injection</strong></td><td><code>PDO::ATTR_EMULATE_PREPARES =&gt; false</code> + bound parameters</td><td>PASS (Static + Phase 11 test)</td></tr>
+        <tr><td><strong>XSS</strong></td><td><code>e()</code> (<code>htmlspecialchars</code>) in PHP + <code>UI.escapeHtml()</code> in JS</td><td>PASS</td></tr>
+        <tr><td><strong>CSRF</strong></td><td>Session token via <code>verifyCsrfToken()</code> / <code>hash_equals()</code></td><td>PASS across all POST APIs</td></tr>
+        <tr><td><strong>Direct Partial Access</strong></td><td><code>403</code> guard in <code>shared/*_view.php</code> + <code>requireRole()</code> on pages</td><td>FIXED &amp; PASS</td></tr>
+        <tr><td><strong>IDOR / Multi-Tenancy</strong></td><td>All queries scoped by server <code>$_SESSION['organization_id']</code></td><td>PASS</td></tr>
+        <tr><td><strong>Session Fixation</strong></td><td><code>session_regenerate_id(true)</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code>, 2h timeout</td><td>PASS</td></tr>
+        <tr><td><strong>Config Exposure</strong></td><td><code>.htaccess</code> blocks <code>.env</code>, <code>.sql</code>, <code>config/</code>, <code>services/</code>; <code>display_errors=0</code></td><td>FIXED &amp; PASS</td></tr>
+        <tr><td><strong>Concurrency &amp; Rollback</strong></td><td><code>beginTransaction()</code> + <code>SELECT ... FOR UPDATE</code> + <code>CHECK (&gt;=0)</code></td><td>PASS</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Phase 11 Operational Guides Created</h2>
+    <ul>
+      <li><code>docs/TEST_CASES.md</code> &mdash; End-to-end test matrix (TC-01 to TC-15) &amp; security checks.</li>
+      <li><code>docs/BUG_REPORT_AND_RESOLUTION_LOG.md</code> &mdash; Real bugs BUG-01 through BUG-06 and fixes.</li>
+      <li><code>docs/DEPLOYMENT_AND_SETUP_GUIDE.md</code> &mdash; Windows XAMPP installation, migrations <code>001</code>&ndash;<code>004</code>, <code>mysqldump</code> backup/recovery, hosting hardening, and troubleshooting.</li>
+      <li><code>tests/phase11_security_and_regression_test.php</code> &amp; <code>tests/run_all_tests.ps1</code> &mdash; Automated lint + Phase 02&ndash;11 CLI test runner.</li>
+    </ul>
+  </div>
+</body>
+</html>

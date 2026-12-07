@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Stage 6: Final Project Documentation &amp; Viva Preparation (Printable)</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --navy: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 1080px; margin: 0 auto; background: var(--surface); padding: 36px 44px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 25px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .print-btn:hover { background: var(--primary-dark); }
+    .toc-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 26px; }
+    .toc-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; font-size: 15px; }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 18px; font-size: 13px; }
+    .toc-grid a { color: var(--primary-dark); text-decoration: none; }
+    .toc-grid a:hover { text-decoration: underline; }
+    h2 { color: var(--navy); font-size: 19px; margin-top: 30px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); page-break-after: avoid; }
+    h3 { color: var(--navy); font-size: 15px; margin-top: 16px; margin-bottom: 6px; page-break-after: avoid; }
+    .back-top { font-size: 11.5px; color: var(--muted); text-decoration: none; float: right; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 12.5px; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+    code { background: #f1f5f9; padding: 1.5px 5px; border-radius: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    .diagram-box { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: #fff; margin: 14px 0; overflow-x: auto; text-align: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .card-box { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: #fcfdfd; }
+    .formula-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-family: Consolas, monospace; font-size: 12.5px; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn, .back-top { display: none; }
+      pre { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toc-box, .card-box, .diagram-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise Final Academic &amp; Technical Documentation &bull; Stage 6</div>
+        <h1>StockWise &mdash; Smart Stock &amp; Asset Management System</h1>
+        <div class="subtitle">Topic No. 44 &bull; PHP 8.3.37 (PDO) &bull; MySQL 8.0.46 (InnoDB, 24 Tables, 8 Views, 1 SP, 2 Triggers) &bull; Vanilla HTML5/CSS3/JS</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Verified Baseline:</strong> Stages 1&ndash;5 completed and verified against actual source files and <code>stockwise_db</code> (MySQL 8.0.46). Master regression passed <strong>77/77 PHP syntax lint</strong> and <strong>11/11 CLI test suites</strong> (<code>ALL STOCKWISE CLI SUITES PASSED!</code>).
+    </div>
+
+    <nav class="toc-box" aria-label="Document Navigation">
+      <div class="toc-title">Quick Navigation (All 20 Sections)</div>
+      <div class="toc-grid">
+        <a href="#s1">1. Introduction, Objectives, Scope &amp; Problem</a>
+        <a href="#s2">2. Tech Stack &amp; System Architecture</a>
+        <a href="#s3">3. Complete Admin &amp; Staff Features</a>
+        <a href="#s4">4. Folder Structure &amp; File Responsibilities</a>
+        <a href="#s5">5. Complete ER Diagram (24 Tables)</a>
+        <a href="#s6">6. Data Dictionary (All 24 Tables)</a>
+        <a href="#s7">7. Keys, Relationships, Constraints &amp; Indexes</a>
+        <a href="#s8">8. Normalization (1NF, 2NF, 3NF)</a>
+        <a href="#s9">9. All 8 Views, 1 SP &amp; 2 Triggers</a>
+        <a href="#s10">10. Important SQL Queries &amp; Explanations</a>
+        <a href="#s11">11. ACID Properties, Transactions &amp; Rollback</a>
+        <a href="#s12">12. Auth, Sessions, RBAC &amp; Security</a>
+        <a href="#s13">13. Valuation, WAC, COGS &amp; Gross Profit</a>
+        <a href="#s14">14. End-to-End Request Workflows</a>
+        <a href="#s15">15. Phase-Wise Results (Stages 1&ndash;5)</a>
+        <a href="#s16">16. All Bugs, Root Causes &amp; Fixes</a>
+        <a href="#s17">17. Windows Installation &amp; Execution Guide</a>
+        <a href="#s18">18. College Project Demo Sequence</a>
+        <a href="#s19">19. Important Viva Questions &amp; Answers</a>
+        <a href="#s20">20. Limitations &amp; Future Enhancements</a>
+      </div>
+    </nav>
+
+    <h2 id="s1">1. Project Introduction, Objectives, Scope &amp; Problem Statement <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <p><strong>StockWise</strong> is a multi-tenant web platform that unifies <strong>Saleable Inventory &amp; POS Billing</strong> with <strong>Physical Company Asset &amp; Maintenance Tracking</strong> under one organization-isolated MySQL 8.0 database.</p>
+    <ul>
+      <li><strong>Problem Statement:</strong> Small and mid-sized organizations using disconnected spreadsheets suffer overselling/negative stock, inaccurate historical gross profit when purchase costs fluctuate, untracked/double-assigned equipment, and confidential cost leaks to billing clerks.</li>
+      <li><strong>Objectives:</strong> (1) Strict multi-tenant isolation via <code>organization_id</code>; (2) Role-Based Access Control separating Admin &amp; Staff; (3) Atomic PDO transactions with <code>SELECT ... FOR UPDATE</code>; (4) Historical profit integrity via Weighted Average Cost (WAC) &amp; <code>unit_cost_snapshot</code>; (5) Single active custodian per asset via <code>active_asset_guard</code>.</li>
+      <li><strong>Scope:</strong> Covers registration, rate-limited login, Admin &amp; Staff dashboards, products/batches, suppliers/purchases/payments, POS billing/invoices/returns, assets/assignments/transfers/maintenance/issues, rule-based alerts/restock, analytics/CSV export, audit logs, and org/user theme settings. Out of current scope: payment gateways, multi-warehouse transfers, automated email/SMS sending.</li>
+    </ul>
+
+    <h2 id="s2">2. Technology Stack &amp; System Architecture <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Implemented Technologies</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>HTML5, CSS3 (<code>tokens.css</code> variables, Grid, Flexbox, <code>@media print</code>), Vanilla ES6 JS (<code>fetch()</code>, inline SVG/Canvas)</td><td>Responsive dark/light UI, interactive modals, POS cart, charts, printable invoices</td></tr>
+        <tr><td>Backend</td><td>PHP 8.3.37 (<code>PDO</code> with <code>pdo_mysql</code>, native sessions, <code>password_hash</code>/<code>password_verify</code>)</td><td>Auth/RBAC/CSRF guards, business services, JSON APIs</td></tr>
+        <tr><td>Database</td><td>MySQL Community Server 8.0.46 (<code>InnoDB</code>, <code>utf8mb4_unicode_ci</code>, <code>DECIMAL(12,2)</code>)</td><td>3NF schema, CHECK constraints, generated column guard, Views, SP, Triggers</td></tr>
+        <tr><td>Web Server</td><td>XAMPP Apache (<code>mpm_winnt</code>) + <code>.htaccess</code></td><td>Routing, security headers, blocking <code>.env</code>, <code>.sql</code>, and internal dirs</td></tr>
+      </tbody>
+    </table>
+    <div class="diagram-box">
+      <svg viewBox="0 0 860 140" width="840" height="136" role="img" aria-label="StockWise System Architecture">
+        <rect x="10" y="30" width="170" height="76" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="95" y="60" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Browser UI</text>
+        <text x="95" y="79" text-anchor="middle" font-size="11" fill="#475569">HTML5 · CSS3 · Vanilla JS</text>
+        <text x="95" y="95" text-anchor="middle" font-size="10" fill="#64748b">fetch() + X-CSRF-Token</text>
+
+        <line x1="180" y1="68" x2="230" y2="68" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="230,68 222,63 222,73" fill="#0f172a"/>
+
+        <rect x="230" y="20" width="180" height="96" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+        <text x="320" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Auth, CSRF &amp; RBAC</text>
+        <text x="320" y="68" text-anchor="middle" font-size="11" fill="#475569">public/ · admin/ · staff/</text>
+        <text x="320" y="85" text-anchor="middle" font-size="11" fill="#475569">api/*.php · auth_guard.php</text>
+        <text x="320" y="102" text-anchor="middle" font-size="10" fill="#0d9488">requireRole() · verifyCsrfToken()</text>
+
+        <line x1="410" y1="68" x2="460" y2="68" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="460,68 452,63 452,73" fill="#0f172a"/>
+
+        <rect x="460" y="20" width="180" height="96" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+        <text x="550" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">PHP Service Layer</text>
+        <text x="550" y="68" text-anchor="middle" font-size="11" fill="#475569">services/*Service.php</text>
+        <text x="550" y="85" text-anchor="middle" font-size="11" fill="#475569">PDO Transactions + WAC</text>
+        <text x="550" y="102" text-anchor="middle" font-size="10" fill="#64748b">FOR UPDATE · AuditLogService</text>
+
+        <line x1="640" y1="68" x2="688" y2="68" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="688,68 680,63 680,73" fill="#0f172a"/>
+
+        <rect x="688" y="20" width="162" height="96" rx="8" fill="#0f172a" stroke="#0d9488" stroke-width="2"/>
+        <text x="769" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="#ffffff">MySQL 8.0.46</text>
+        <text x="769" y="68" text-anchor="middle" font-size="11" fill="#cbd5e1">stockwise_db (InnoDB)</text>
+        <text x="769" y="85" text-anchor="middle" font-size="11" fill="#5eead4">24 Tables · 8 Views</text>
+        <text x="769" y="102" text-anchor="middle" font-size="10" fill="#94a3b8">1 SP · 2 Triggers</text>
+      </svg>
+    </div>
+
+    <h2 id="s3">3. Complete Admin &amp; Staff Feature Explanations <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <div class="grid-2">
+      <div class="card-box">
+        <h3>Admin Role (<code>admin/*</code>)</h3>
+        <ul>
+          <li><strong>Dashboard:</strong> Org revenue, gross profit, inventory cost/retail value, pending payables, asset counts, alert summaries, charts.</li>
+          <li><strong>Staff (<code>admin/staff.php</code>):</strong> Create staff, edit details, reset passwords, deactivate/reactivate accounts.</li>
+          <li><strong>Products &amp; Inventory (<code>admin/products.php</code>, <code>inventory.php</code>):</strong> Categories, SKUs, purchase/selling prices, batch tracking, all 6 manual movement types including adjustments, full cost ledger.</li>
+          <li><strong>Suppliers &amp; Purchases (<code>suppliers.php</code>, <code>purchases.php</code>):</strong> PO creation (<code>draft</code>/<code>ordered</code>/<code>confirmed</code>), atomic confirmation updating stock &amp; WAC, partial/full payments with overpayment guard.</li>
+          <li><strong>Sales &amp; Returns (<code>sales.php</code>):</strong> Customers + <code>total_spent</code>, POS billing, invoice print, <code>unit_cost_snapshot</code> profit view, Admin-only Sales Returns (<code>RET-...</code>).</li>
+          <li><strong>Assets &amp; Maintenance (<code>assets.php</code>, <code>maintenance.php</code>):</strong> Asset registry, assign/transfer/return/retire, service schedules, repair expenses, issue resolution.</li>
+          <li><strong>Alerts, Reports, Logs, Settings:</strong> Threshold tuning, smart alerts, daily/monthly/yearly analytics, CSV exports, org-wide audit logs, org profile &amp; currency settings.</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3>Staff Role (<code>staff/*</code>)</h3>
+        <ul>
+          <li><strong>Dashboard (<code>staff/dashboard.php</code>):</strong> Personal sales KPIs, assigned equipment count, operational stock alerts (zero org profits or purchase prices).</li>
+          <li><strong>Operational Inventory (<code>staff/inventory.php</code>):</strong> View stock counts &amp; record <code>stock_in</code>, <code>stock_out</code>, <code>damaged</code>, <code>lost</code>; <em>cannot</em> see <code>purchase_price</code>, <code>weighted_avg_cost</code>, perform adjustments, or delete products.</li>
+          <li><strong>POS &amp; My Sales (<code>staff/pos_sales.php</code>):</strong> Create customers (no <code>total_spent</code>), generate POS bills, print own invoices, view only own sales (no profit columns, no returns).</li>
+          <li><strong>My Assigned Assets (<code>staff/my_assets.php</code>):</strong> View currently assigned &amp; past returned assets, report issues strictly on assigned equipment (<code>403</code> otherwise).</li>
+          <li><strong>Alerts, Activity &amp; Profile (<code>staff/alerts.php</code>, <code>activity.php</code>, <code>shared/profile.php</code>):</strong> View operational alerts (no threshold settings), personal activity timeline (no confidential diffs), and update personal profile/password/theme.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="s4">4. Project Folder Structure &amp; File Responsibilities <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>Path</th><th>Count / Files</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.php</code>, <code>.htaccess</code>, <code>.env</code></td><td>Root config</td><td>Role redirector, Apache HTTP hardening (blocks <code>.env</code>/<code>.sql</code>/<code>.md</code>/internal dirs), local DB secrets</td></tr>
+        <tr><td><code>config/</code></td><td><code>app.php</code>, <code>database.php</code></td><td>Thread-safe request-local <code>.env</code> loader + strict PDO MySQL 8.0 singleton</td></tr>
+        <tr><td><code>includes/</code></td><td><code>session.php</code>, <code>auth_guard.php</code>, <code>csrf.php</code>, <code>helpers.php</code>, <code>icons.php</code>, <code>layout_*.php</code></td><td>Cookie security, auth/RBAC checks, CSRF tokens, <code>e()</code> escaping, shared UI shell</td></tr>
+        <tr><td><code>public/</code></td><td><code>index.php</code>, <code>login.php</code>, <code>register.php</code>, <code>logout.php</code></td><td>Public landing page, unified login, Org + Admin registration, clean logout</td></tr>
+        <tr><td><code>admin/</code> &amp; <code>staff/</code> &amp; <code>shared/</code></td><td>13 Admin, 6 Staff, 6 Shared PHP pages</td><td>Role-guarded views reusing <code>shared/*_view.php</code> &amp; <code>shared/invoice_print.php</code></td></tr>
+        <tr><td><code>api/</code> &amp; <code>services/</code></td><td>14 API endpoints, 12 Service classes</td><td>JSON HTTP handlers (CSRF + RBAC) delegating atomic business logic to Services</td></tr>
+        <tr><td><code>assets/</code></td><td>6 CSS files, 12 JS modules</td><td>Design tokens, dark/light themes, <code>api.js</code>, <code>ui.js</code> (<code>escapeHtml</code>), page scripts</td></tr>
+        <tr><td><code>database/</code> &amp; <code>tests/</code></td><td><code>schema.sql</code>, <code>seed_demo.sql</code>, 5 migration SQLs, 13 test files</td><td>Database schema, 4 versioned migrations + repair script, CLI test suites &amp; <code>run_all_tests.ps1</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s5">5. Complete ER Diagram (Actual Database Schema) <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <p>Standalone system tables: <code>schema_migrations</code> (migration versions) and <code>login_attempts</code> (email/IP rate limiting). All other 22 tables belong to the <code>organizations</code> multi-tenant hierarchy:</p>
+    <div class="diagram-box">
+      <svg viewBox="0 0 920 350" width="900" height="340" role="img" aria-label="StockWise ER Relationship Map">
+        <rect x="355" y="10" width="210" height="46" rx="6" fill="#0f172a" stroke="#0d9488" stroke-width="2"/>
+        <text x="460" y="31" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">organizations (PK id)</text>
+        <text x="460" y="47" text-anchor="middle" fill="#5eead4" font-size="10.5">1:1 organization_settings · 1:N all tenant tables</text>
+
+        <rect x="20" y="90" width="180" height="60" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+        <text x="110" y="112" text-anchor="middle" font-weight="700" font-size="12" fill="#0f172a">Identity &amp; Audit</text>
+        <text x="110" y="128" text-anchor="middle" font-size="11" fill="#334155">users (admin/staff)</text>
+        <text x="110" y="142" text-anchor="middle" font-size="10.5" fill="#475569">notifications · activity_logs</text>
+
+        <rect x="235" y="90" width="210" height="82" rx="6" fill="#f8fafc" stroke="#0f172a"/>
+        <text x="340" y="112" text-anchor="middle" font-weight="700" font-size="12" fill="#0f172a">Inventory &amp; Purchasing</text>
+        <text x="340" y="128" text-anchor="middle" font-size="11" fill="#334155">categories &rarr; products &rarr; product_batches</text>
+        <text x="340" y="144" text-anchor="middle" font-size="11" fill="#334155">suppliers &rarr; purchases &rarr; purchase_items</text>
+        <text x="340" y="160" text-anchor="middle" font-size="10.5" fill="#0d9488">stock_transactions (immutable ledger)</text>
+
+        <rect x="475" y="90" width="205" height="82" rx="6" fill="#f8fafc" stroke="#0f172a"/>
+        <text x="577" y="112" text-anchor="middle" font-weight="700" font-size="12" fill="#0f172a">Sales, POS &amp; Returns</text>
+        <text x="577" y="128" text-anchor="middle" font-size="11" fill="#334155">customers &rarr; sales &rarr; sale_items</text>
+        <text x="577" y="144" text-anchor="middle" font-size="10.5" fill="#475569">(freezes unit_cost_snapshot)</text>
+        <text x="577" y="160" text-anchor="middle" font-size="11" fill="#334155">sales_returns &rarr; sales_return_items</text>
+
+        <rect x="705" y="90" width="195" height="82" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+        <text x="802" y="112" text-anchor="middle" font-weight="700" font-size="12" fill="#0f172a">Assets &amp; Maintenance</text>
+        <text x="802" y="128" text-anchor="middle" font-size="11" fill="#334155">asset_categories &rarr; assets</text>
+        <text x="802" y="144" text-anchor="middle" font-size="10.5" fill="#0f766e">asset_assignments (active_asset_guard)</text>
+        <text x="802" y="160" text-anchor="middle" font-size="11" fill="#334155">maintenance_records · asset_issues</text>
+
+        <line x1="410" y1="56" x2="110" y2="90" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="440" y1="56" x2="340" y2="90" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="480" y1="56" x2="577" y2="90" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="510" y1="56" x2="802" y2="90" stroke="#64748b" stroke-width="1.5"/>
+
+        <rect x="20" y="210" width="880" height="122" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+        <text x="35" y="233" font-weight="700" font-size="12" fill="#0f172a">Key Cross-Domain Foreign Key Bridges:</text>
+        <text x="35" y="253" font-size="11.5" fill="#1e293b">&bull; users.id &rarr; purchases.created_by, sales.created_by, sales_returns.processed_by, stock_transactions.user_id, maintenance_records.logged_by_user_id</text>
+        <text x="35" y="272" font-size="11.5" fill="#1e293b">&bull; users.id &rarr; asset_assignments.assigned_to_user_id / assigned_by_user_id; asset_issues.reported_by_user_id / resolved_by_user_id</text>
+        <text x="35" y="291" font-size="11.5" fill="#1e293b">&bull; products.id &amp; product_batches.id &rarr; purchase_items, sale_items, sales_return_items, stock_transactions</text>
+        <text x="35" y="310" font-size="11.5" fill="#1e293b">&bull; asset_assignments.transfer_from_assignment_id &rarr; asset_assignments.id (self-referencing chain for custody transfers)</text>
+      </svg>
+    </div>
+
+    <h2 id="s6">6. Data Dictionary for All 24 Database Tables <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>#</th><th>Table</th><th>Purpose</th><th>Key Columns (<code>DECIMAL(12,2)</code> for Money/Stock)</th><th>PK / Unique / Check / Indexes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>schema_migrations</code></td><td>Applied SQL versions</td><td><code>id</code>, <code>version</code>, <code>description</code>, <code>applied_at</code></td><td>PK <code>id</code>; UQ <code>version</code></td></tr>
+        <tr><td>2</td><td><code>organizations</code></td><td>Multi-tenant root</td><td><code>id</code>, <code>name</code>, <code>business_type</code>, <code>email</code>, <code>phone</code>, <code>address</code>, <code>registration_no</code>, <code>status</code></td><td>PK <code>id</code>; UQ <code>email</code>; IDX <code>status</code></td></tr>
+        <tr><td>3</td><td><code>organization_settings</code></td><td>1:1 org thresholds &amp; theme</td><td><code>organization_id</code>, <code>currency_code</code>, <code>currency_symbol</code>, <code>default_low_stock_threshold</code>, <code>expiry_alert_days</code>, <code>dead_stock_days</code>, <code>overstock_multiplier</code>, <code>default_lead_time_days</code>, <code>safety_stock_days</code>, <code>warranty_alert_days</code>, <code>maintenance_alert_days</code>, <code>restock_lookback_days</code>, <code>theme_default</code></td><td>PK <code>organization_id</code>; CHECK <code>default_low_stock_threshold &gt;= 0 AND overstock_multiplier &gt;= 1</code></td></tr>
+        <tr><td>4</td><td><code>users</code></td><td>Admin &amp; Staff logins</td><td><code>id</code>, <code>organization_id</code>, <code>full_name</code>, <code>email</code>, <code>phone</code>, <code>password_hash</code>, <code>role</code>, <code>status</code>, <code>theme_preference</code>, <code>last_login_at</code></td><td>PK <code>id</code>; UQ <code>email</code>; IDX <code>(organization_id, role, status)</code></td></tr>
+        <tr><td>5</td><td><code>login_attempts</code></td><td>Login rate limiting</td><td><code>id</code>, <code>email</code>, <code>ip_address</code>, <code>success</code>, <code>attempted_at</code></td><td>PK <code>id</code>; IDX <code>(email, attempted_at)</code>, <code>(ip_address, attempted_at)</code></td></tr>
+        <tr><td>6</td><td><code>categories</code></td><td>Product categories</td><td><code>id</code>, <code>organization_id</code>, <code>name</code>, <code>description</code>, <code>status</code></td><td>PK <code>id</code>; UQ <code>(organization_id, name)</code></td></tr>
+        <tr><td>7</td><td><code>products</code></td><td>Saleable inventory &amp; WAC</td><td><code>id</code>, <code>organization_id</code>, <code>category_id</code>, <code>sku</code>, <code>name</code>, <code>unit_of_measure</code>, <code>purchase_price</code>, <code>weighted_avg_cost</code>, <code>selling_price</code>, <code>current_stock</code>, <code>min_stock_threshold</code>, <code>reorder_lead_time_days</code>, <code>safety_stock</code>, <code>track_batches</code>, <code>status</code></td><td>PK <code>id</code>; UQ <code>(organization_id, sku)</code>; CHECK all prices/stock/thresholds <code>&gt;= 0</code></td></tr>
+        <tr><td>8</td><td><code>product_batches</code></td><td>Lot &amp; expiry control</td><td><code>id</code>, <code>organization_id</code>, <code>product_id</code>, <code>batch_number</code>, <code>manufacture_date</code>, <code>expiry_date</code>, <code>quantity_received</code>, <code>quantity_remaining</code>, <code>unit_cost</code>, <code>status</code></td><td>PK <code>id</code>; UQ <code>(organization_id, product_id, batch_number)</code>; CHECK qty/cost</td></tr>
+        <tr><td>9</td><td><code>suppliers</code></td><td>Vendor directory</td><td><code>id</code>, <code>organization_id</code>, <code>name</code>, <code>contact_person</code>, <code>email</code>, <code>phone</code>, <code>tax_id</code>, <code>lead_time_days</code>, <code>status</code></td><td>PK <code>id</code>; IDX <code>(organization_id, status)</code>, <code>(organization_id, name)</code></td></tr>
+        <tr><td>10</td><td><code>customers</code></td><td>Customer directory</td><td><code>id</code>, <code>organization_id</code>, <code>name</code>, <code>phone</code>, <code>email</code>, <code>address</code></td><td>PK <code>id</code>; IDX <code>(organization_id, name)</code>, <code>(organization_id, phone)</code></td></tr>
+        <tr><td>11</td><td><code>purchases</code></td><td>PO headers &amp; payables</td><td><code>id</code>, <code>organization_id</code>, <code>supplier_id</code>, <code>created_by</code>, <code>invoice_reference</code>, <code>purchase_date</code>, <code>subtotal</code>, <code>tax_amount</code>, <code>total_amount</code>, <code>paid_amount</code>, <code>payment_status</code>, <code>status</code></td><td>PK <code>id</code>; UQ <code>(organization_id, supplier_id, invoice_reference)</code>; CHECK <code>&gt;= 0</code>; IDX <code>idx_purchases_org_date_status</code></td></tr>
+        <tr><td>12</td><td><code>purchase_items</code></td><td>PO line items</td><td><code>id</code>, <code>organization_id</code>, <code>purchase_id</code>, <code>product_id</code>, <code>batch_id</code>, <code>batch_number</code>, <code>expiry_date</code>, <code>quantity</code>, <code>unit_cost</code>, <code>line_total</code></td><td>PK <code>id</code>; CHECK <code>quantity &gt; 0 AND unit_cost &gt;= 0</code></td></tr>
+        <tr><td>13</td><td><code>sales</code></td><td>Customer invoices &amp; profit</td><td><code>id</code>, <code>organization_id</code>, <code>customer_id</code>, <code>walkin_customer_name</code>, <code>created_by</code>, <code>invoice_number</code>, <code>sale_date</code>, <code>subtotal</code>, <code>discount_amount</code>, <code>tax_amount</code>, <code>total_amount</code>, <code>total_cost</code>, <code>gross_profit</code>, <code>payment_method</code>, <code>status</code></td><td>PK <code>id</code>; UQ <code>(organization_id, invoice_number)</code>; CHECK amounts <code>&gt;= 0</code>; IDX <code>idx_sales_org_date_status</code></td></tr>
+        <tr><td>14</td><td><code>sale_items</code></td><td>Sold lines + cost snapshot</td><td><code>id</code>, <code>organization_id</code>, <code>sale_id</code>, <code>product_id</code>, <code>batch_id</code>, <code>quantity</code>, <code>returned_quantity</code>, <code>unit_selling_price</code>, <code>unit_cost_snapshot</code>, <code>discount_amount</code>, <code>line_total</code>, <code>line_profit</code></td><td>PK <code>id</code>; CHECK <code>returned_quantity &lt;= quantity</code> &amp; non-negative prices</td></tr>
+        <tr><td>15</td><td><code>sales_returns</code></td><td>Return headers (<code>RET-...</code>)</td><td><code>id</code>, <code>organization_id</code>, <code>sale_id</code>, <code>processed_by</code>, <code>return_number</code>, <code>return_date</code>, <code>reason</code>, <code>total_refund</code></td><td>PK <code>id</code>; UQ <code>(organization_id, return_number)</code>; CHECK <code>total_refund &gt;= 0</code></td></tr>
+        <tr><td>16</td><td><code>sales_return_items</code></td><td>Returned qty &amp; restock flag</td><td><code>id</code>, <code>organization_id</code>, <code>sales_return_id</code>, <code>sale_item_id</code>, <code>product_id</code>, <code>batch_id</code>, <code>quantity</code>, <code>refund_amount</code>, <code>restocked</code></td><td>PK <code>id</code>; CHECK <code>quantity &gt; 0 AND refund_amount &gt;= 0</code></td></tr>
+        <tr><td>17</td><td><code>stock_transactions</code></td><td>Immutable movement ledger</td><td><code>id</code>, <code>organization_id</code>, <code>product_id</code>, <code>batch_id</code>, <code>user_id</code>, <code>transaction_type</code>, <code>quantity_change</code>, <code>quantity_before</code>, <code>quantity_after</code>, <code>unit_cost_snapshot</code>, <code>reference_type</code>, <code>reference_id</code>, <code>reason</code></td><td>PK <code>id</code>; CHECK balances <code>&gt;= 0</code>; IDX <code>idx_stock_tx_org_date</code>; NO DELETE trigger</td></tr>
+        <tr><td>18</td><td><code>asset_categories</code></td><td>Physical asset categories</td><td><code>id</code>, <code>organization_id</code>, <code>name</code>, <code>description</code></td><td>PK <code>id</code>; UQ <code>(organization_id, name)</code></td></tr>
+        <tr><td>19</td><td><code>assets</code></td><td>Tracked company assets</td><td><code>id</code>, <code>organization_id</code>, <code>category_id</code>, <code>asset_code</code>, <code>name</code>, <code>serial_number</code>, <code>purchase_date</code>, <code>purchase_value</code>, <code>warranty_expiry</code>, <code>asset_condition</code>, <code>location</code>, <code>status</code>, <code>retired_at</code>, <code>disposal_notes</code></td><td>PK <code>id</code>; UQ <code>(organization_id, asset_code)</code>; CHECK <code>purchase_value &gt;= 0</code></td></tr>
+        <tr><td>20</td><td><code>asset_assignments</code></td><td>Custody history + guard</td><td><code>id</code>, <code>organization_id</code>, <code>asset_id</code>, <code>assigned_to_user_id</code>, <code>assigned_by_user_id</code>, <code>assigned_at</code>, <code>expected_return_date</code>, <code>returned_at</code>, <code>return_condition</code>, <code>transfer_from_assignment_id</code>, <code>active_asset_guard</code></td><td>PK <code>id</code>; UQ <code>uq_one_active_assignment</code> (<code>active_asset_guard</code>); FK <code>asset_id ON UPDATE RESTRICT</code></td></tr>
+        <tr><td>21</td><td><code>maintenance_records</code></td><td>Schedules &amp; repair costs</td><td><code>id</code>, <code>organization_id</code>, <code>asset_id</code>, <code>logged_by_user_id</code>, <code>maintenance_type</code>, <code>service_date</code>, <code>next_service_date</code>, <code>vendor_name</code>, <code>cost</code>, <code>status</code>, <code>completed_at</code></td><td>PK <code>id</code>; CHECK <code>cost &gt;= 0</code>; IDX <code>(organization_id, next_service_date, status)</code></td></tr>
+        <tr><td>22</td><td><code>asset_issues</code></td><td>Staff issue reports</td><td><code>id</code>, <code>organization_id</code>, <code>asset_id</code>, <code>reported_by_user_id</code>, <code>resolved_by_user_id</code>, <code>title</code>, <code>description</code>, <code>severity</code>, <code>status</code>, <code>resolution_notes</code></td><td>PK <code>id</code>; IDX <code>(organization_id, status)</code>, <code>(asset_id)</code></td></tr>
+        <tr><td>23</td><td><code>notifications</code></td><td>Deduplicated alerts</td><td><code>id</code>, <code>organization_id</code>, <code>target_user_id</code>, <code>target_role</code>, <code>alert_type</code>, <code>alert_key</code>, <code>title</code>, <code>message</code>, <code>severity</code>, <code>is_read</code></td><td>PK <code>id</code>; IDX <code>(organization_id, is_read, created_at)</code>, <code>(organization_id, alert_key)</code></td></tr>
+        <tr><td>24</td><td><code>activity_logs</code></td><td>Immutable JSON audit log</td><td><code>id</code>, <code>organization_id</code>, <code>user_id</code>, <code>action</code>, <code>entity_type</code>, <code>entity_id</code>, <code>old_values</code> (<code>JSON</code>), <code>new_values</code> (<code>JSON</code>), <code>ip_address</code></td><td>PK <code>id</code>; IDX <code>(organization_id, created_at)</code>, <code>(organization_id, user_id, created_at)</code>; NO DELETE trigger</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s7">7. Primary Keys, Foreign Keys, Relationships, Constraints &amp; Indexes <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ul>
+      <li><strong><code>ON DELETE RESTRICT</code> Protection:</strong> Historical records (<code>sale_items &rarr; sales</code>, <code>stock_transactions &rarr; products</code>, <code>asset_assignments &rarr; assets</code>) restrict deletion so audit trails cannot break.</li>
+      <li><strong>Single Active Assignment Rule (<code>active_asset_guard</code>):</strong> <code>GENERATED ALWAYS AS (IF(returned_at IS NULL, asset_id, NULL)) STORED</code> with <code>UNIQUE KEY uq_one_active_assignment</code> allows unlimited returned history rows (<code>NULL</code>) while guaranteeing at most one open assignment per asset. <code>fk_assignments_asset</code> uses <code>ON UPDATE RESTRICT</code> for MySQL 8.0 compatibility (<code>ERROR 3104</code> fix).</li>
+      <li><strong>Migration 004 Composite Indexes:</strong> <code>idx_sales_org_date_status</code>, <code>idx_purchases_org_date_status</code>, and <code>idx_stock_tx_org_date</code> speed up multi-tenant date-range analytics.</li>
+    </ul>
+
+    <h2 id="s8">8. Database Normalization (1NF, 2NF, 3NF) with Project Examples <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>Normal Form</th><th>Rule</th><th>Actual StockWise Implementation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1NF</strong></td><td>Atomic columns, no repeating groups</td><td>Invoices split into <code>sales</code> + <code>sale_items</code>; POs split into <code>purchases</code> + <code>purchase_items</code></td></tr>
+        <tr><td><strong>2NF</strong></td><td>No partial key dependencies</td><td>Single-column PKs (<code>id</code> / <code>organization_id</code>) across all 24 tables eliminate composite-key partial dependencies</td></tr>
+        <tr><td><strong>3NF</strong></td><td>No transitive dependencies</td><td><code>organization_settings</code> separated 1:1 from <code>organizations</code>; <code>categories</code> separated from <code>products</code>; <code>users</code> separated from <code>asset_assignments</code></td></tr>
+        <tr><td><strong>Intentional Exception</strong></td><td>Historical Snapshot</td><td><code>sale_items.unit_cost_snapshot</code> preserves historical COGS/profit even when <code>products.weighted_avg_cost</code> changes later</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s9">9. All 8 Views, 1 Stored Procedure &amp; 2 Triggers <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>Object Type</th><th>Name</th><th>Source</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>View 1</td><td><code>vw_inventory_alerts</code></td><td><code>schema.sql</code></td><td>Classifies active products as <code>OUT_OF_STOCK</code>, <code>LOW_STOCK</code>, or <code>NORMAL</code></td></tr>
+        <tr><td>View 2</td><td><code>vw_expiring_batches</code></td><td><code>schema.sql</code></td><td>Classifies active batches as <code>EXPIRED</code>, <code>EXPIRING_SOON</code>, or <code>OK</code> using <code>expiry_alert_days</code></td></tr>
+        <tr><td>View 3</td><td><code>vw_asset_warranty_maintenance</code></td><td><code>schema.sql</code></td><td>Shows active asset warranty countdown &amp; earliest pending <code>next_service_date</code></td></tr>
+        <tr><td>View 4</td><td><code>vw_monthly_sales_summary</code></td><td><code>schema.sql</code></td><td>Monthly revenue, cost &amp; gross profit for non-returned sales</td></tr>
+        <tr><td>View 5</td><td><code>vw_daily_sales_summary</code></td><td><code>003_phase09</code></td><td>Daily revenue, cost &amp; gross profit per organization</td></tr>
+        <tr><td>View 6</td><td><code>vw_category_inventory_valuation</code></td><td><code>003_phase09</code></td><td>Category-wise unit count, WAC cost valuation, and retail valuation</td></tr>
+        <tr><td>View 7</td><td><code>vw_supplier_purchase_summary</code></td><td><code>003_phase09</code></td><td>Supplier total spend, paid amount, pending dues &amp; last purchase date</td></tr>
+        <tr><td>View 8</td><td><code>vw_asset_status_distribution</code></td><td><code>003_phase09</code></td><td>Asset counts and purchase values grouped by <code>status</code></td></tr>
+        <tr><td>Stored Proc</td><td><code>sp_get_restock_recommendations(p_org_id)</code></td><td><code>schema.sql</code></td><td>30-day sales velocity + lead time + safety stock minus stock &amp; ordered POs</td></tr>
+        <tr><td>Trigger 1</td><td><code>trg_stock_transactions_no_delete</code></td><td><code>schema.sql</code></td><td><code>BEFORE DELETE</code> raises <code>SQLSTATE '45000'</code> to keep stock ledger immutable</td></tr>
+        <tr><td>Trigger 2</td><td><code>trg_activity_logs_no_delete</code></td><td><code>schema.sql</code></td><td><code>BEFORE DELETE</code> raises <code>SQLSTATE '45000'</code> to keep audit logs immutable</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s10">10. Important SQL Queries with Explanations <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <pre>-- 1. Pessimistic Row Lock inside InventoryService::applyStockMovement()
+SELECT id, name, current_stock, weighted_avg_cost, purchase_price, track_batches, status
+FROM products WHERE id = :id AND organization_id = :org_id FOR UPDATE;
+
+-- 2. Walk-In Customer Fallback in SaleService::listSales()
+SELECT s.invoice_number, COALESCE(c.name, s.walkin_customer_name, 'Walk-in Customer') AS customer_display,
+       s.total_amount, s.status
+FROM sales s LEFT JOIN customers c ON c.id = s.customer_id WHERE s.organization_id = :org_id;
+
+-- 3. Staff Assigned-Asset Ownership Check in MaintenanceService::reportIssue()
+SELECT id FROM asset_assignments
+WHERE asset_id = :aid AND organization_id = :org_id AND assigned_to_user_id = :uid AND returned_at IS NULL LIMIT 1;</pre>
+
+    <h2 id="s11">11. ACID Properties, Transactions &amp; Rollback <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ul>
+      <li><strong>Atomicity:</strong> Multi-item POS sales, purchase confirmations, sales returns, and asset transfers wrap every DB write in <code>$pdo-&gt;beginTransaction()</code> &rarr; <code>commit()</code>, calling <code>rollBack()</code> cleanly if any item fails stock or validation checks.</li>
+      <li><strong>Consistency:</strong> Enforced jointly by PHP validation, MySQL <code>FOREIGN KEY</code>, <code>CHECK (&gt;= 0)</code>, and <code>uq_one_active_assignment</code>.</li>
+      <li><strong>Isolation:</strong> <code>InnoDB</code> row locks (<code>FOR UPDATE</code>) prevent concurrent cashiers from overselling the same SKU.</li>
+      <li><strong>Durability:</strong> Committed rows persist in <code>InnoDB</code>, and audit triggers block deletion of ledgers.</li>
+    </ul>
+
+    <h2 id="s12">12. Authentication, Session Management, RBAC &amp; Security <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ul>
+      <li><strong>Password &amp; Rate Limiting (<code>AuthService</code>):</strong> <code>password_hash()</code> / <code>password_verify()</code> + <code>login_attempts</code> lockout (5 failures in 15 mins &rarr; HTTP <code>429</code>).</li>
+      <li><strong>Hardened Session (<code>session.php</code>, <code>auth_guard.php</code>):</strong> <code>STOCKWISE_SESSID</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>7200s</code> idle timeout, <code>session_regenerate_id(true)</code>, live DB active-status check on every request, and <code>503</code> preservation on transient DB errors.</li>
+      <li><strong>SQLi, XSS, CSRF &amp; File Hardening:</strong> <code>ATTR_EMULATE_PREPARES =&gt; false</code>, <code>e()</code> + <code>UI.escapeHtml()</code>, <code>verifyCsrfToken()</code> (<code>hash_equals</code>), <code>sanitizeCsvCell()</code>, <code>AuditLogService</code> redaction, and <code>.htaccess</code> denying <code>.env</code>/<code>.sql</code>/<code>tests/</code>/<code>config/</code>/<code>database/</code>.</li>
+    </ul>
+
+    <h2 id="s13">13. Inventory Valuation, WAC, COGS &amp; Gross Profit Calculations <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <div class="formula-box">
+      New WAC = ((Stock Before &times; Old WAC) + (Purchased Qty &times; Unit Cost)) / (Stock Before + Purchased Qty)<br>
+      Line Total = (Qty &times; Selling Price) &minus; Line Discount<br>
+      COGS = &Sigma;(Qty &times; unit_cost_snapshot) &nbsp;|&nbsp; Gross Profit = (Subtotal &minus; Invoice Discount) &minus; COGS
+    </div>
+    <p><em>Verified Example:</em> 6 units @ &#8377;100 + 6 purchased @ &#8377;200 &rArr; WAC = <code>&#8377;150.00</code>. Past invoices keep their frozen <code>unit_cost_snapshot</code> (&#8377;100), so historical profit remains unchanged.</p>
+
+    <h2 id="s14">14. Complete Frontend-to-Backend-to-Database Workflows <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ol>
+      <li><strong>Browser (<code>sales.js</code> + <code>api.js</code>):</strong> Sends JSON <code>POST</code> to <code>api/sales.php</code> with <code>X-CSRF-Token</code> header and unique <code>submit_token</code>.</li>
+      <li><strong>API Gate (<code>api/sales.php</code>):</strong> Enforces <code>requireAuth(true)</code>, loads <code>organization_id</code>/<code>user_id</code> from <code>$_SESSION</code>, validates CSRF token.</li>
+      <li><strong>Service &amp; DB (<code>SaleService</code> + <code>InventoryService</code>):</strong> Locks <code>products</code> via <code>FOR UPDATE</code>, deducts stock, inserts <code>stock_transactions</code> &amp; <code>sale_items</code> with <code>unit_cost_snapshot</code>, writes <code>activity_logs</code>, and commits.</li>
+      <li><strong>UI Response:</strong> Updates sales table/KPIs and opens printable <code>shared/invoice_print.php</code>.</li>
+    </ol>
+
+    <h2 id="s15">15. Phase-Wise Development &amp; Verified Testing Results <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>Stage</th><th>Scope</th><th>Automated CLI Verification</th><th>Browser / Server Checks</th></tr></thead>
+      <tbody>
+        <tr><td>Stage 1</td><td>Project Audit</td><td>77/77 PHP syntax lint</td><td>MySQL 8.0.46 &amp; PHP 8.3.37 verified</td></tr>
+        <tr><td>Stage 2</td><td>DB Config &amp; Repair</td><td>24 tables, 8 views, 1 SP, 2 triggers, 4 migrations, <code>phase01_db_test.sql</code>, <code>test_db_connection.php</code> PASS</td><td><code>stockwise_user</code> &amp; <code>.env</code> configured locally</td></tr>
+        <tr><td>Stage 3</td><td>Execution &amp; ZTS Fix</td><td><code>php -l</code> &amp; zero-<code>getenv</code>/<code>putenv</code> scan PASS</td><td>Dashboards clean; <code>.env</code>/<code>schema.sql</code>/<code>database.php</code> 403 PASS</td></tr>
+        <tr><td>Stage 4A</td><td>Auth, Users, Dashboards</td><td><code>phase02_auth_test.php</code> &amp; <code>phase03_dashboard_test.php</code> PASS</td><td>Reg, login, deactivation/reactivation, RBAC, logout PASS</td></tr>
+        <tr><td>Stage 4B</td><td>Inventory &amp; Purchases</td><td><code>phase04</code> (<strong>22/22</strong>) &amp; <code>phase05</code> (<strong>21/21</strong>) PASS</td><td>Apex Admin/Staff PO confirm, payments, damage, RBAC PASS</td></tr>
+        <tr><td>Stage 4C</td><td>Sales, POS &amp; Returns</td><td><code>phase06_sale_test.php</code> (<strong>15/15</strong>) PASS</td><td>Apex Staff/Admin customer, POS, invoice, return PASS</td></tr>
+        <tr><td>Stage 4D</td><td>Assets &amp; Maintenance</td><td><code>phase07_asset_test.php</code> (<strong>25/25</strong>) PASS</td><td>Register, assign, issue, restrictions, return, maint, retire PASS</td></tr>
+        <tr><td>Stage 4E</td><td>Alerts, Reports, Logs, Settings</td><td><code>phase08</code> (<strong>20/20</strong>), <code>phase09</code> (<strong>21/21</strong>), <code>phase10</code> (<strong>10/10</strong>) PASS</td><td>Apex Admin/Staff flows PASS <em>(Staff theme not separately verified)</em></td></tr>
+        <tr><td>Stage 5</td><td>Security &amp; Regression</td><td>77/77 lint, <code>phase11</code> (<strong>12/12</strong>), <code>run_all_tests.ps1</code> (<strong>11/11 PASS</strong>)</td><td><code>.env</code>, <code>database.php</code>, <code>schema.sql</code>, <code>tests/</code> 403 Forbidden PASS</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s16">16. All Encountered Bugs, Root Causes &amp; Fixes <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <table>
+      <thead><tr><th>Stage</th><th>Symptom</th><th>Confirmed Root Cause</th><th>Fix Applied</th></tr></thead>
+      <tbody>
+        <tr><td>Stage 2</td><td>Import stopped at 19 tables (<code>ERROR 3104</code>)</td><td><code>fk_assignments_asset</code> used <code>ON UPDATE CASCADE</code> on column used by <code>STORED</code> column <code>active_asset_guard</code></td><td>Changed FK to <code>ON UPDATE RESTRICT</code> + <code>repair_stage2_partial_import.sql</code></td></tr>
+        <tr><td>Stage 3</td><td>Intermittent <code>Unable to verify session</code> &amp; null KPIs</td><td>Apache ZTS <code>putenv()</code>/<code>getenv()</code> thread race + <code>'root'</code> fallback + <code>500</code> in <code>auth_guard.php</code></td><td>Request-local <code>stockwise_config_store()</code>, fail-closed DB config, HTTP <code>503</code></td></tr>
+        <tr><td>Stage 4B</td><td>Setup key mismatch in <code>phase08</code>/<code>09</code>/<code>11</code></td><td>Passed <code>'current_stock'</code> instead of <code>'initial_stock'</code></td><td>Updated 3 test files to <code>'initial_stock'</code></td></tr>
+        <tr><td>Stage 4E</td><td><code>phase08_alerts_test.php</code> TypeError line 133</td><td>Outdated 6-arg call to <code>applyStockMovement(array $params)</code></td><td>Updated lines 133&ndash;160 to pass associative <code>$params</code> array</td></tr>
+        <tr><td>Stage 4E</td><td><code>phase09_analytics_test.php</code> failed PO</td><td>Missing required <code>invoice_reference</code> (422)</td><td>Added <code>'invoice_reference' =&gt; 'AN-INV-' . $suffix</code></td></tr>
+        <tr><td>Stage 4E</td><td>PHP 8.3 <code>DateMalformedStringException</code></td><td><code>'first day of January -2 years'</code> invalid in PHP 8.3 (<code>AnalyticsService.php:43</code>)</td><td>Changed to <code>'first day of January this year'</code> + <code>modify('-2 years')</code></td></tr>
+        <tr><td>Stage 5</td><td><code>phase11</code> failed check 3 (<code>ATTR_EMULATE_PREPARES</code>)</td><td><code>pdo_mysql</code> returns <code>int(0)</code> not <code>bool(false)</code>; strict <code>=== false</code> failed</td><td>Changed assertion to <code>$emulatePrepares === false || $emulatePrepares === 0</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s17">17. Windows Installation &amp; Execution Guide <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ol>
+      <li>Install <strong>XAMPP</strong> (PHP 8.3+ with <code>pdo_mysql</code>, <code>mbstring</code>, <code>json</code>, <code>openssl</code>) and start <strong>MySQL80</strong> (8.0.x on <code>127.0.0.1:3306</code>).</li>
+      <li>Import <code>database/schema.sql</code> and migrations <code>002</code>&ndash;<code>004</code> (and optionally <code>seed_demo.sql</code>).</li>
+      <li>Create <code>stockwise_user</code> with <code>SELECT, INSERT, UPDATE, DELETE, EXECUTE</code> on <code>stockwise_db.*</code> and configure <code>.env</code> from <code>.env.example</code>.</li>
+      <li>Configure XAMPP Apache Alias <code>/StockWise</code> with <code>AllowOverride All</code>, open <code>http://localhost/StockWise/</code>, and verify via <code>powershell -ExecutionPolicy Bypass -File tests\run_all_tests.ps1</code>.</li>
+    </ol>
+
+    <h2 id="s18">18. College Project Demonstration Sequence <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ol>
+      <li>Show Landing &amp; Registration (<code>public/index.php</code>, <code>register.php</code>) &rarr; Org + Admin created.</li>
+      <li>Log in as <strong>Apex Admin</strong> (<code>admin.apex@stockwise.local</code>) &rarr; explain KPIs &amp; Bell notifications.</li>
+      <li>Confirm a Purchase at a new cost &rarr; demonstrate WAC update &amp; <code>stock_transactions</code> ledger.</li>
+      <li>Create a multi-item POS bill &rarr; print invoice, show <code>unit_cost_snapshot</code> profit, test insufficient stock rollback, then process a Sales Return.</li>
+      <li>Assign an Asset to Staff, try double-assigning (blocked), then switch to <strong>Apex Staff</strong> (<code>staff.apex@stockwise.local</code>) to verify RBAC cost hiding, blocked <code>admin/*</code> pages, and issue submission in <code>staff/my_assets.php</code>.</li>
+      <li>Return to Admin to resolve the issue, export formula-safe CSV in Reports, and inspect redacted Audit Logs.</li>
+    </ol>
+
+    <h2 id="s19">19. Important DBMS &amp; Project Viva Questions with Simple Answers <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ol>
+      <li><strong>Why separate <code>products</code> and <code>assets</code>?</strong> Products are bulk saleable quantities; assets are serial-numbered company items with custodians, warranties, and maintenance records.</li>
+      <li><strong>How is one-custodian-per-asset enforced in MySQL?</strong> <code>STORED</code> generated column <code>active_asset_guard = IF(returned_at IS NULL, asset_id, NULL)</code> with a <code>UNIQUE</code> index.</li>
+      <li><strong>Why did <code>fk_assignments_asset</code> need <code>ON UPDATE RESTRICT</code>?</strong> MySQL 8.0 forbids <code>ON UPDATE CASCADE</code> on FK columns referenced by a <code>STORED</code> generated column (<code>ERROR 3104</code>).</li>
+      <li><strong>Why no stock-updating triggers?</strong> PHP <code>InventoryService</code> updates stock inside a row-locked PDO transaction; stock triggers would double-count. Triggers are used solely to block <code>DELETE</code> on audit tables.</li>
+      <li><strong>Why store <code>unit_cost_snapshot</code> on <code>sale_items</code>?</strong> So past gross profit never changes retroactively when new purchases change Weighted Average Cost.</li>
+      <li><strong>How are race conditions prevented during POS sales?</strong> <code>beginTransaction()</code> + <code>SELECT ... FOR UPDATE</code> + MySQL <code>CHECK (current_stock &gt;= 0)</code>.</li>
+      <li><strong>How is multi-tenancy enforced?</strong> Every tenant table has <code>organization_id</code>, filtered server-side using <code>$_SESSION['organization_id']</code>.</li>
+      <li><strong>What fixed the Windows Apache ZTS intermittent session error?</strong> Replacing global <code>putenv()</code>/<code>getenv()</code> with request-local <code>stockwise_config_store()</code>, removing <code>'root'</code> fallback, and returning <code>503</code> instead of clearing sessions on DB outage.</li>
+    </ol>
+
+    <h2 id="s20">20. Limitations &amp; Future Enhancements <a class="back-top" href="#top">&uarr; Top</a></h2>
+    <ul>
+      <li><strong>Current Limitations:</strong> Single-warehouse stock per product; in-app notifications only (no SMTP/SMS); manual payment recording (no online payment gateway); Staff personal theme persistence in <code>shared/profile.php</code> was not separately tested in Stage 4E browser verification.</li>
+      <li><strong>Future Enhancements:</strong> Multi-warehouse branch transfers, scheduled email/SMS alert digests, USB/camera barcode scanning, and GST tax slab invoice breakdowns.</li>
+    </ul>
+  </div>
+</body>
+</html>

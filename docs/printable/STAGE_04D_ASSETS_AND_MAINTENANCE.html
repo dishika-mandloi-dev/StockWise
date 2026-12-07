@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise — Stage 4D: Assets &amp; Maintenance Testing (Printable)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 24px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; }
+      .print-btn { display: none; }
+      pre { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise Functional Testing &bull; Stage 4D</div>
+        <h1>Assets &amp; Maintenance</h1>
+        <div class="subtitle">Browser Tenant: Apex Retail &amp; Electronics (Demo) &bull; Date: 2026-12-06</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout-warn" style="background:var(--accent-bg); border-left-color:var(--primary);">
+      <strong>Verified Completed:</strong> Automated CLI checks (PHP lint <strong>8/8</strong>, pure-PHP validation <strong>14/14</strong>, and local <code>tests\phase07_asset_test.php</code> <strong>25/25</strong>) passed. Separately, manual browser testing using Apex Admin and Staff accounts was reported successful across asset registration, assignment, issue reporting, access restrictions, asset return, maintenance completion, issue resolution, and retirement.
+    </div>
+
+    <h2>1. Key Asset &amp; Maintenance Integrity Mechanisms</h2>
+    <ul>
+      <li><strong>Single Active Assignment Guard:</strong> <code>AssetService::assignAsset()</code> locks the asset row (<code>FOR UPDATE</code>), verifies <code>status = 'available'</code> (<code>409</code> if already assigned), and MySQL enforces one active assignment per asset via <code>active_asset_guard</code>.</li>
+      <li><strong>Atomic Transfer &amp; Return:</strong> <code>transferAsset()</code> closes the active assignment and opens a linked row (<code>transfer_from_assignment_id</code>) in one transaction; <code>returnAsset()</code> logs <code>return_condition</code> and sets post-return status.</li>
+      <li><strong>Soft Retirement:</strong> <code>retireAsset()</code> blocks retiring an assigned asset (<code>400</code>) and marks <code>status = 'retired'</code> rather than deleting history.</li>
+      <li><strong>Maintenance &amp; Issue RBAC:</strong> <code>api/assets.php</code> and <code>api/maintenance.php</code> restrict registry, maintenance scheduling, and issue resolution to <code>admin</code>; Staff on <code>staff/my_assets.php</code> can report issues only on assets actively assigned to them (<code>403</code> otherwise).</li>
+    </ul>
+
+    <h2>2. Stage 4D Functional Test Results</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Check / Test Case</th><th>Observed Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>4D-01</td><td>PHP 8.3.37 syntax lint across all 8 Stage 4D PHP files</td><td><code>0</code> syntax errors (<code>ALL_8_LINT_PASS</code>)</td><td><strong>PASS (Sandbox)</strong></td></tr>
+        <tr><td>4D-02</td><td>Pure-PHP validation checks (asset categories/assets/dates/values, assign/return/transfer/retire/status guards, maintenance status/cost, blank issue report)</td><td><strong>14/14</strong> validation rejections returned HTTP <code>422</code></td><td><strong>PASS (Sandbox)</strong></td></tr>
+        <tr><td>4D-03</td><td>Code inspection of <code>api/assets.php</code>, <code>api/maintenance.php</code>, <code>assets/js/assets.js</code>, <code>AssetService.php</code>, <code>MaintenanceService.php</code></td><td>Admin RBAC, <code>FOR UPDATE</code> locking, Staff assigned-only issue check, and payload alignment verified</td><td><strong>PASS (Inspected)</strong></td></tr>
+        <tr><td>4D-04</td><td><code>tests\phase07_asset_test.php</code> (MySQL 8.0 asset lifecycle, <code>409</code> guards, transfer, Staff <code>403</code>, maintenance completion, retirement, cross-org <code>404</code>)</td><td>Executed locally against <code>MySQL80</code>: <strong>25/25</strong> assertions passed (automated CLI)</td><td><strong>PASS (Automated CLI)</strong></td></tr>
+        <tr><td>4D-05</td><td>Live browser test with <code>Apex Retail &amp; Electronics (Demo)</code> Admin &amp; Staff accounts</td><td>User-reported pass for asset registration, assignment, issue reporting, access restrictions, return, maintenance completion, issue resolution, and retirement</td><td><strong>PASS (User Reported)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Local CLI Command &amp; Browser Verification Steps</h2>
+    <pre>&amp; 'C:\xampp\php\php.exe' tests\phase07_asset_test.php</pre>
+    <ol>
+      <li><strong>Admin Registry &amp; Assign (<code>admin.apex@stockwise.local</code>):</strong> In <code>admin/assets.php</code>, create a category/asset (verify duplicate <code>asset_code</code> &amp; negative value rejection), assign to Apex Staff, and confirm double-assign or retire-while-assigned is blocked.</li>
+      <li><strong>Staff Assigned Assets &amp; Issue (<code>staff.apex@stockwise.local</code>):</strong> In <code>staff/my_assets.php</code>, verify the assigned asset appears and submit an issue report.</li>
+      <li><strong>Admin Resolution, Maintenance &amp; Retire (<code>admin.apex@stockwise.local</code>):</strong> Resolve the issue in <code>admin/maintenance.php</code>, return the asset in <code>admin/assets.php</code>, test maintenance scheduling/completion, and test soft-retirement with disposal notes.</li>
+    </ol>
+  </div>
+</body>
+</html>
