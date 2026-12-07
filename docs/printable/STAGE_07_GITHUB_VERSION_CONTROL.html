@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise &mdash; Stage 7: GitHub &amp; Version Control (Printable)</title>
+  <style>
+    :root { --primary: #0d9488; --navy: #0f172a; --bg: #f8fafc; --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --accent-bg: #f0fdfa; --warn-bg: #fffbeb; --warn-border: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; font-size: 14px; }
+    .page-container { max-width: 960px; margin: 0 auto; background: var(--surface); padding: 36px 42px; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .doc-header { border-bottom: 3px solid var(--primary); padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .doc-badge { display: inline-block; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 24px; color: var(--navy); }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .print-btn { background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 24px; margin-bottom: 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code, pre { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 14px; border-radius: 4px; margin: 12px 0; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11pt; }
+      .page-container { box-shadow: none; border: none; padding: 0; }
+      .print-btn { display: none; }
+      pre { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+      th { background: #1e293b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="doc-header">
+      <div>
+        <div class="doc-badge">StockWise Version Control &bull; Stage 7</div>
+        <h1>GitHub Preparation &amp; Repository Push Report</h1>
+        <div class="subtitle">Repository: https://github.com/dishika-mandloi-dev/StockWise.git &bull; Branch: <code>main</code></div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="callout">
+      <strong>Push Verified:</strong> Initial release commit <code>1dc95a619bc437e7a21964a73a1bdb225abdc01f</code> (<code>174</code> files) pushed cleanly to <code>origin/main</code>, matching remote <code>refs/heads/main</code> identically with <strong>zero</strong> exposed credentials (<code>.env</code> and <code>.env.txt</code> excluded). Stage 7 docs are committed in a clean follow-up commit.
+    </div>
+
+    <h2>1. What Git &amp; GitHub Are</h2>
+    <ul>
+      <li><strong>Git:</strong> Local version control software that tracks snapshots (commits) of project source files so changes can be reviewed or restored safely.</li>
+      <li><strong>GitHub:</strong> Remote hosting service storing your <code>main</code> branch safely online while <code>.gitignore</code> keeps private credentials (<code>.env</code>) on your local machine only.</li>
+    </ul>
+
+    <h2>2. Changes Made &amp; Excluded Files</h2>
+    <ul>
+      <li><strong><code>.gitignore</code> Hardened:</strong> Excludes <code>.env</code>, <code>.env.*</code> (preserving <code>.env.example</code>), <code>.env.txt</code>, <code>*secret*</code>, <code>*credentials*</code>, <code>*.key</code>, <code>*.pem</code>, <code>sess_*</code>, <code>*.sess</code>, <code>*.log</code>, <code>*.tmp</code>, <code>*.bak</code>, <code>*backup*.sql</code>, <code>/database/backups/</code>, and OS/IDE artifacts.</li>
+      <li><strong><code>.env.example</code> &amp; <code>README.md</code> Updated:</strong> Verified placeholder-only env template and comprehensive project README with verified test outcomes and Stage 7 links.</li>
+      <li><strong>Preserved Untouched:</strong> Local <code>.env</code>, live <code>stockwise_db</code>, XAMPP Apache config, and all PHP/SQL application code.</li>
+    </ul>
+
+    <h2>3. Executed Git Commands &amp; Verification</h2>
+    <table>
+      <thead><tr><th>Step / Command</th><th>Purpose &amp; Observed Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>git init -b main</code> &amp; <code>git add -A</code></td><td>Initialized repository on <code>main</code> and staged <code>174</code> safe files.</td></tr>
+        <tr><td><code>git status --ignored --short</code> &amp; <code>git diff --cached</code></td><td>Confirmed <code>.env</code> &amp; <code>.env.txt</code> are ignored (<code>!!</code>), <code>TRACKED_ENV_COUNT=0</code>, and zero real secrets in staged diffs.</td></tr>
+        <tr><td><code>git remote add origin ...</code> &amp; <code>git ls-remote origin</code></td><td>Linked <code>https://github.com/dishika-mandloi-dev/StockWise.git</code> and verified remote was empty (<code>LS_REMOTE_EXIT=0</code>).</td></tr>
+        <tr><td><code>git commit -m "Initial release: ..."</code> &amp; <code>git push -u origin main</code></td><td>Created commit <code>1dc95a619bc437e7a21964a73a1bdb225abdc01f</code> and pushed <code>main</code> (<code>PUSH_EXIT=0</code>; local &amp; remote hashes match).</td></tr>
+        <tr><td>Second commit + push (Stage 07 docs &amp; README links)</td><td>Committed <code>STAGE_07_GITHUB_VERSION_CONTROL.md/.html</code> + <code>README.md</code> links and pushed without force.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Test Distinction &amp; Future Update Workflow</h2>
+    <div class="callout-warn">
+      <strong>Testing Distinction:</strong> Recursive PHP 8.3.37 syntax lint ran freshly before committing (<strong>77/77 PASS</strong>). Complete MySQL-backed <code>tests\run_all_tests.ps1</code> (<strong>11/11 PASS</strong>) was verified locally in Stage 5 prior to doc-only updates and is not re-run inside the sandbox due to <code>.env</code>/network isolation.
+    </div>
+    <pre>git status
+git add .
+git commit -m "Describe your update"
+git push</pre>
+    <p><strong>Optional Local Cleanup:</strong> <code>.env.txt</code> (<code>415</code> bytes) is safely ignored by Git and never uploaded; you may delete it locally if not needed.</p>
+  </div>
+</body>
+</html>

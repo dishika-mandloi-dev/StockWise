@@ -195,5 +195,6 @@ powershell -ExecutionPolicy Bypass -File tests\run_all_tests.ps1
 ## 13. Project Documentation Index
 
 - **Final Stage 6 Report & Viva Guide:** [docs/stages/STAGE_06_FINAL_PROJECT_DOCUMENTATION.md](docs/stages/STAGE_06_FINAL_PROJECT_DOCUMENTATION.md) | [Printable HTML](docs/printable/STAGE_06_FINAL_PROJECT_DOCUMENTATION.html)
-- **Stage-by-Stage Execution & Testing Logs:** `docs/stages/STAGE_01_PROJECT_AUDIT.md` through `STAGE_06_FINAL_PROJECT_DOCUMENTATION.md`
+- **Stage 7 GitHub & Version Control Report:** [docs/stages/STAGE_07_GITHUB_VERSION_CONTROL.md](docs/stages/STAGE_07_GITHUB_VERSION_CONTROL.md) | [Printable HTML](docs/printable/STAGE_07_GITHUB_VERSION_CONTROL.html)
+- **Stage-by-Stage Execution & Testing Logs:** `docs/stages/STAGE_01_PROJECT_AUDIT.md` through `STAGE_07_GITHUB_VERSION_CONTROL.md`
 - **Academic Reference Docs:** [docs/FINAL_ACADEMIC_PROJECT_REPORT.md](docs/FINAL_ACADEMIC_PROJECT_REPORT.md), [docs/VIVA_PREPARATION_AND_DEMO_SCRIPT.md](docs/VIVA_PREPARATION_AND_DEMO_SCRIPT.md), [docs/DEPLOYMENT_AND_SETUP_GUIDE.md](docs/DEPLOYMENT_AND_SETUP_GUIDE.md)
